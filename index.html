@@ -262,42 +262,86 @@ footer .fbrand{font-family:"Playfair Display",serif;letter-spacing:.2em;font-wei
 
   <div class="wrap">
     <section class="blk" id="inscricao-areas">
-      <div class="sec-head"><h2>Quer servir em uma área?</h2><div class="rule"></div></div>
-      <div style="background:var(--navy);color:var(--cream);border:1px solid var(--gold);border-radius:var(--radius);padding:22px">
-        <p style="margin:0 0 16px;line-height:1.55">Estas áreas estão em aberto e precisam de você. Preencha e envie — a inscrição chega no WhatsApp da igreja.</p>
-        <form id="formAreas" style="display:grid;gap:12px">
-          <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Seu nome
-            <input id="faNome" type="text" autocomplete="name" required placeholder="Nome completo" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
-          </label>
-          <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Seu WhatsApp
-            <input id="faWhats" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
-          </label>
-          <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Área de interesse
-            <select id="faArea" required style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
-              <option value="">Escolha uma área…</option>
-              <option>Recepção e Acolhimento</option>
-              <option>Intercessão</option>
-              <option>Mulheres</option>
-              <option>Homens</option>
-              <option>Evangelismo</option>
-              <option>Mídia</option>
-              <option>Comunidade Surda</option>
-              <option>Missões</option>
-            </select>
-          </label>
-          <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Enviar inscrição pelo WhatsApp</button>
-        </form>
-      </div>
+      <style>
+        #inscricao-areas details summary{list-style:none;cursor:pointer}
+        #inscricao-areas details summary::-webkit-details-marker{display:none}
+        #inscricao-areas details .servir-seta{transition:transform .25s}
+        #inscricao-areas details[open] .servir-seta{transform:rotate(180deg)}
+      </style>
+      <details style="background:var(--navy);color:var(--cream);border:1px solid var(--gold);border-radius:var(--radius);overflow:hidden">
+        <summary style="padding:18px 20px;display:flex;align-items:center;gap:14px">
+          <span style="flex:1">
+            <span style="display:block;font-weight:800;font-size:1.08rem;line-height:1.25">Quero servir / ser voluntário (obreiro)</span>
+            <span style="display:block;margin-top:5px;font-size:.9rem;line-height:1.45;opacity:.92">Precisamos de instrumentistas para o louvor e de voluntários nos ministérios. Toque para se inscrever — chega no WhatsApp da igreja.</span>
+          </span>
+          <span class="servir-seta" aria-hidden="true" style="color:var(--gold);font-size:1.5rem;line-height:1">▾</span>
+        </summary>
+        <div style="padding:0 20px 20px">
+          <p style="margin:0 0 16px;line-height:1.55;font-size:.94rem">Você toca algum instrumento? O louvor está precisando de instrumentistas — <strong>as inscrições do louvor são só para o instrumental; o vocal ainda não está aberto.</strong> Também há lugar para servir na dança/balé, no ministério infantil e nos demais ministérios abaixo. Preencha e envie: a inscrição chega no WhatsApp da igreja.</p>
+          <form id="formAreas" style="display:grid;gap:12px">
+            <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Seu nome
+              <input id="faNome" type="text" autocomplete="name" required placeholder="Nome completo" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
+            </label>
+            <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Seu WhatsApp
+              <input id="faWhats" type="tel" autocomplete="tel" required placeholder="(11) 99999-9999" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
+            </label>
+            <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Ministério em que quer servir
+              <select id="faArea" required style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
+                <option value="">Escolha um ministério…</option>
+                <option>Louvor — Instrumental</option>
+                <option>Dança/Balé</option>
+                <option>Ministério Infantil (Crianças)</option>
+                <option>Diaconia</option>
+                <option>Recepção e Acolhimento</option>
+                <option>Serviço Social</option>
+                <option>Intercessão</option>
+                <option>Visitas</option>
+                <option>Mulheres</option>
+                <option>Homens</option>
+                <option>Jovens</option>
+                <option>Evangelismo</option>
+                <option>Mídia</option>
+                <option>Comunidade Surda</option>
+                <option>Missões</option>
+              </select>
+            </label>
+            <label id="faInstrumentoWrap" style="display:none;gap:6px;font-weight:700;font-size:.9rem">Qual instrumento você toca?
+              <input id="faInstrumento" type="text" placeholder="Ex.: teclado, guitarra, bateria, baixo, violão…" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box">
+            </label>
+            <label style="display:grid;gap:6px;font-weight:700;font-size:.9rem">Conte um pouco da sua experiência (opcional)
+              <textarea id="faExperiencia" rows="3" placeholder="Ex.: já servi em outro ministério, faço aulas de dança, tenho disponibilidade aos domingos…" style="padding:13px;border-radius:10px;border:1px solid var(--gold);font:inherit;background:#fff;color:#14202e;width:100%;box-sizing:border-box;resize:vertical"></textarea>
+            </label>
+            <button class="btn btn-gold" type="submit" style="width:100%;justify-content:center">Enviar inscrição pelo WhatsApp</button>
+          </form>
+        </div>
+      </details>
     </section>
 <script>
-document.getElementById('formAreas').addEventListener('submit',function(e){
-  e.preventDefault();
-  var nome=document.getElementById('faNome').value.trim();
-  var whats=document.getElementById('faWhats').value.trim();
-  var area=document.getElementById('faArea').value;
-  var texto='Olá! Quero me inscrever para servir na MRVCHURCH.\nNome: '+nome+'\nWhatsApp: '+whats+'\nÁrea de interesse: '+area;
-  window.open('https://wa.me/5511933621991?text='+encodeURIComponent(texto),'_blank');
-});
+(function(){
+  var area=document.getElementById('faArea');
+  var wrap=document.getElementById('faInstrumentoWrap');
+  var instrumento=document.getElementById('faInstrumento');
+  function alternarInstrumento(){
+    var ehInstrumental = area.value.indexOf('Instrumental') !== -1;
+    wrap.style.display = ehInstrumental ? 'grid' : 'none';
+    instrumento.required = ehInstrumental;
+    if(!ehInstrumental) instrumento.value='';
+  }
+  area.addEventListener('change', alternarInstrumento);
+  alternarInstrumento();
+  document.getElementById('formAreas').addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=document.getElementById('faNome').value.trim();
+    var whats=document.getElementById('faWhats').value.trim();
+    var ministerio=area.value;
+    var inst=instrumento.value.trim();
+    var exp=document.getElementById('faExperiencia').value.trim();
+    var texto='Olá! Quero me inscrever para servir como voluntário(a)/obreiro(a) na MRVCHURCH.\nNome: '+nome+'\nWhatsApp: '+whats+'\nMinistério: '+ministerio;
+    if(inst) texto+='\nInstrumento: '+inst;
+    if(exp) texto+='\nExperiência: '+exp;
+    window.open('https://wa.me/5511933621991?text='+encodeURIComponent(texto),'_blank');
+  });
+})();
 </script>
 
     <section class="blk">
