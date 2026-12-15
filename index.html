@@ -567,7 +567,7 @@ section.blk[id]{scroll-margin-top:78px}
         <p class="versiculo-pix">“Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.”<span>2 Coríntios 9:7</span></p>
         <div class="pix-key">
           <span>Chave Pix MRVCHURCH · CNPJ</span>
-          <b>24.846.555/0001-94</b>
+          <b>24.846.550/0001-94</b>
         </div>
         <button type="button" class="btn btn-gold" data-copy-pix>Copiar chave Pix</button>
         <p class="copy-ok" data-copy-ok aria-live="polite"></p>
@@ -1984,7 +1984,7 @@ document.getElementById('adoracaoForm').addEventListener('submit', function(ev){
 /* ============ Dízimo e oferta: copiar chave Pix ============ */
 document.querySelectorAll('[data-copy-pix]').forEach(function(btn){
   btn.addEventListener('click', function(){
-    var chave = '24846555000194';
+    var chave = '24846550000194';
     var ok = document.querySelector('[data-copy-ok]');
     function feito(){
       btn.textContent = 'Chave copiada ✓';
@@ -1997,7 +1997,7 @@ document.querySelectorAll('[data-copy-pix]').forEach(function(btn){
       ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       try{ document.execCommand('copy'); feito(); }
-      catch(e){ if(ok) ok.textContent = 'Copie a chave manualmente: 24.846.555/0001-94'; }
+      catch(e){ if(ok) ok.textContent = 'Copie a chave manualmente: 24.846.550/0001-94'; }
       document.body.removeChild(ta);
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
