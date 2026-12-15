@@ -319,6 +319,12 @@ details.admin>summary{cursor:pointer;font-weight:800;padding:16px 0;color:var(--
 .grow-card h3{margin:0 0 8px;font-size:1.35rem}
 .grow-card p{color:#e6dec4;line-height:1.6;margin:0 0 14px}
 .grow-card select{width:100%;border:1.5px solid var(--gold-bright);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;background:#fffdf6;color:#16283a;margin-bottom:12px}
+.reg-fields{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.reg-fields .rf{flex:1 1 170px}
+.reg-fields label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px}
+.reg-fields input{width:100%;border:1.5px solid var(--gold-bright);border-radius:12px;padding:12px 14px;font:inherit;font-size:1rem;background:#fffdf6;color:#16283a}
+.reg-fields input:focus{outline:2px solid var(--gold-bright);outline-offset:1px}
+.reg-note{font-size:.85rem;line-height:1.55;margin:0 0 12px}
 .path-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
 .path-card h3{margin:0 0 8px}.path-card p{color:var(--ink-soft);line-height:1.6;margin:0}
 .confirm-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
@@ -394,6 +400,11 @@ section.blk[id]{scroll-margin-top:78px}
           <span id="pvWhen">Domingo · 18h</span>
           <span>Rua Climério Rêgo, 140 — Vila Lavínia, Mogi das Cruzes/SP</span>
         </div>
+        <div class="reg-fields">
+          <div class="rf"><label for="pvNome">Seu nome (opcional)</label><input id="pvNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+          <div class="rf"><label for="pvTel">Seu WhatsApp com DDD (opcional)</label><input id="pvTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+        </div>
+        <p class="reg-note">Preenchendo nome e WhatsApp, seu cadastro fica <b>guardado pela MRVCHURCH para contato</b> da equipe com você — e o WhatsApp abre em seguida, com a mensagem pronta.</p>
         <div class="hero-actions" style="margin-top:0">
           <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Clim%C3%A9rio%20R%C3%AAgo%2C%20140%20-%20Vila%20Lav%C3%ADnia%2C%20Mogi%20das%20Cruzes%20-%20SP" target="_blank" rel="noopener">Como chegar</a>
           <a class="btn btn-navy" id="pvWhats" href="https://wa.me/5511933621991?text=Ol%C3%A1%21%20%C3%89%20minha%20primeira%20visita%20%C3%A0%20MRVCHURCH%20e%20quero%20falar%20com%20a%20equipe%20de%20acolhimento.%20Podem%20me%20receber%20na%20porta%20no%20pr%C3%B3ximo%20culto%3F" target="_blank" rel="noopener">Falar com o acolhimento</a>
@@ -449,7 +460,12 @@ section.blk[id]{scroll-margin-top:78px}
         <div class="grow-card">
           <h3>Quero me integrar</h3>
           <p>Chegou agora ou quer caminhar com a família MRVCHURCH? A equipe de <b>Recepção e Acolhimento</b> acompanha sua integração, passo a passo.</p>
-          <a class="btn btn-gold" href="https://wa.me/5511933621991?text=Ol%C3%A1%21%20Quero%20me%20integrar%20%C3%A0%20MRVCHURCH%20e%20falar%20com%20a%20equipe%20de%20Recep%C3%A7%C3%A3o%20e%20Acolhimento%20sobre%20os%20pr%C3%B3ximos%20passos." target="_blank" rel="noopener">Quero me integrar</a>
+          <div class="reg-fields">
+            <div class="rf"><label for="intNome">Seu nome (opcional)</label><input id="intNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+            <div class="rf"><label for="intTel">Seu WhatsApp com DDD (opcional)</label><input id="intTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+          </div>
+          <p class="reg-note">Preenchendo nome e WhatsApp, seu cadastro fica <b>guardado pela MRVCHURCH para contato</b> da equipe com você — e o WhatsApp abre em seguida, com a mensagem pronta.</p>
+          <a class="btn btn-gold" id="integrarWhats" href="https://wa.me/5511933621991?text=Ol%C3%A1%21%20Quero%20me%20integrar%20%C3%A0%20MRVCHURCH%20e%20falar%20com%20a%20equipe%20de%20Recep%C3%A7%C3%A3o%20e%20Acolhimento%20sobre%20os%20pr%C3%B3ximos%20passos." target="_blank" rel="noopener">Quero me integrar</a>
           <p style="font-size:.85rem;margin:12px 0 0">Abre o WhatsApp da Pastora Sheila com a mensagem pronta — você pode editar antes de enviar.</p>
         </div>
         <div class="grow-card">
@@ -457,6 +473,11 @@ section.blk[id]{scroll-margin-top:78px}
           <p>Servir é participar de uma equipe. Escolha o ministério: o <b>líder da área</b> acompanha seu interesse e conversa com você sobre os próximos passos.</p>
           <label for="serveMinistry" style="display:block;font-weight:800;margin-bottom:6px">Ministério em que quero servir</label>
           <select id="serveMinistry"></select>
+          <div class="reg-fields">
+            <div class="rf"><label for="serveNome">Seu nome (opcional)</label><input id="serveNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+            <div class="rf"><label for="serveTel">Seu WhatsApp com DDD (opcional)</label><input id="serveTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+          </div>
+          <p class="reg-note">Preenchendo nome e WhatsApp, seu cadastro fica <b>guardado pela MRVCHURCH para contato</b> da equipe com você — e o WhatsApp abre em seguida, com a mensagem pronta.</p>
           <a class="btn btn-gold" id="serveWhats" href="https://wa.me/5511933621991" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Quero servir</a>
           <p style="font-size:.85rem;margin:12px 0 0">Escolha um ministério para habilitar o botão. Ele abre o WhatsApp da Pastora Sheila já com o ministério escolhido na mensagem — você pode editar antes de enviar.</p>
         </div>
@@ -675,7 +696,7 @@ section.blk[id]{scroll-margin-top:78px}
           <div class="path-card">
             <span class="tag">Quero entrar no ministério</span>
             <h3>Participar de uma equipe</h3>
-            <p>É para <b>participar da equipe</b> de um ministério. Toque em <b>“Quero entrar no ministério”</b> no ministério escolhido: abre o WhatsApp da Pastora Sheila já com o nome do ministério na mensagem — você pode editar antes de enviar.</p>
+            <p>É para <b>participar da equipe</b> de um ministério. Toque em <b>“Quero entrar no ministério”</b> no ministério escolhido: abre o WhatsApp da Pastora Sheila já com o nome do ministério na mensagem — você pode editar antes de enviar. Seu interesse fica <b>registrado pela igreja para contato</b>.</p>
           </div>
           <div class="path-card">
             <span class="tag">Candidatura à liderança</span>
@@ -711,7 +732,7 @@ section.blk[id]{scroll-margin-top:78px}
 
       <section class="blk" id="minAreaJoin">
         <a class="btn btn-gold" id="minAreaEntrar" href="https://wa.me/5511933621991" target="_blank" rel="noopener" style="width:100%">Quero entrar no ministério</a>
-        <p style="color:var(--ink-soft);font-size:.9rem;line-height:1.55;margin:8px 0 0">Para participar da equipe: abre o WhatsApp da Pastora Sheila já com o nome deste ministério — você pode editar a mensagem antes de enviar.</p>
+        <p style="color:var(--ink-soft);font-size:.9rem;line-height:1.55;margin:8px 0 0">Para participar da equipe: abre o WhatsApp da Pastora Sheila já com o nome deste ministério — você pode editar a mensagem antes de enviar. Seu interesse fica <b>registrado pela igreja para contato</b>.</p>
         <div class="vaga-box" id="minAreaVaga" hidden>
           <p class="vaga-title">Liderança ainda será selecionada</p>
           <p id="minAreaVagaTexto"></p>
@@ -735,7 +756,7 @@ section.blk[id]{scroll-margin-top:78px}
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             Pedir visita pelo WhatsApp
           </button>
-          <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, o <b>dia e o horário serão combinados pelo WhatsApp</b> entre você e a equipe. Nada fica salvo neste site.</p>
+          <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, o <b>dia e o horário serão combinados pelo WhatsApp</b> entre você e a equipe. Seus dados ficam <b>guardados pela MRVCHURCH para contato</b> da equipe com você.</p>
         </form>
       </section>
 
@@ -801,7 +822,7 @@ section.blk[id]{scroll-margin-top:78px}
     <div class="page-title">
       <img src="data:image/webp;base64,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9dNEO0LjbJrXNr7SfhYcRSx0O//qRBmgIdc+yya1ZlkIwoJpf7k8M9P1vXzB1uBAULBD8TDGkzj/IohUYZK56k32haCZl0q6VPTOdcAfxjrZi0yyoc24ha/q7pZyEAloB93sYnL4jX/cAD4wAIWNwachTnZD8wBD3YCgAFhNUACJAQAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz48eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOklwdGM0eG1wRXh0PSJodHRwOi8vaXB0Yy5vcmcvc3RkL0lwdGM0eG1wRXh0LzIwMDgtMDItMjkvIiBJcHRjNHhtcEV4dDpEaWdpdGFsU291cmNlVHlwZT0iaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9kaWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYSIvPjwvcmRmOlJERj48L3g6eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==" alt="Símbolo da MRVCHURCH — Igreja Cristã" width="84" height="84" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-bottom:10px" loading="lazy" />
       <h2>Cadastro</h2>
-      <p>Seja bem-vindo à família MRVCHURCH. Primeiro, <b>selecione seu vínculo</b>. <b>Visitante</b> ou <b>deseja conhecer:</b> só <b>nome, WhatsApp com DDD e aceite</b> — data de nascimento e perguntas sobre ministério ficam para a etapa de integração. <b>Membro:</b> nome, WhatsApp, aceite e <b>data de nascimento</b>, para lembrarmos do seu aniversário. Ao enviar, o cadastro abre no <b>WhatsApp da igreja</b> já preenchido; é só apertar enviar lá.</p>
+      <p>Seja bem-vindo à família MRVCHURCH. Primeiro, <b>selecione seu vínculo</b>. <b>Visitante</b> ou <b>deseja conhecer:</b> só <b>nome, WhatsApp com DDD e aceite</b> — data de nascimento e perguntas sobre ministério ficam para a etapa de integração. <b>Membro:</b> nome, WhatsApp, aceite e <b>data de nascimento</b>, para lembrarmos do seu aniversário. Ao enviar, seu cadastro fica <b>guardado pela MRVCHURCH para contato</b> e abre no <b>WhatsApp da igreja</b> já preenchido; é só apertar enviar lá.</p>
     </div>
     <section class="blk">
       <form class="cad" id="cadForm" novalidate>
@@ -822,12 +843,12 @@ section.blk[id]{scroll-margin-top:78px}
           <input id="cadAceite" type="checkbox" aria-label="Aceito que a MRVCHURCH entre em contato comigo pelo WhatsApp informado" />
           <span><b>Aceito</b> que a MRVCHURCH entre em contato comigo pelo WhatsApp informado, para acolhimento, avisos da igreja e acompanhamento do meu vínculo. *</span>
         </label>
-        <div class="note" style="margin-bottom:14px"><strong>Como usamos seus dados:</strong> eles vão apenas para o WhatsApp da igreja e servem só para o contato da igreja com você. Para <strong>membros</strong>, a data de nascimento serve para lembrarmos do seu <strong>aniversário</strong>. Nada fica salvo neste site. Na integração, a equipe de Recepção e Acolhimento conversa com você sobre os próximos passos.</div>
+        <div class="note" style="margin-bottom:14px"><strong>Como usamos seus dados:</strong> eles ficam <b>guardados pela MRVCHURCH</b> e servem só para o contato da igreja com você — acolhimento, avisos e acompanhamento do seu vínculo. Para <strong>membros</strong>, a data de nascimento serve para lembrarmos do seu <strong>aniversário</strong>. Na integração, a equipe de Recepção e Acolhimento conversa com você sobre os próximos passos.</div>
         <button type="submit" class="btn btn-gold" style="width:100%">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Enviar cadastro pelo WhatsApp
         </button>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, o WhatsApp abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, a equipe da igreja recebe seu cadastro.</p>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, seu cadastro fica guardado pela MRVCHURCH para contato e o WhatsApp abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, a equipe da igreja recebe seu cadastro.</p>
       </form>
     </section>
     <section class="blk" id="quero-me-batizar">
@@ -851,7 +872,7 @@ section.blk[id]{scroll-margin-top:78px}
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Enviar cadastro de batismo pelo WhatsApp
         </button>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, o WhatsApp da Pastora Sheila abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, seu cadastro chega para a equipe. Nada fica salvo neste site.</p>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, seu cadastro fica guardado pela MRVCHURCH para contato e o WhatsApp da Pastora Sheila abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, seu cadastro chega para a equipe.</p>
       </form>
     </section>
 
@@ -877,7 +898,7 @@ section.blk[id]{scroll-margin-top:78px}
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           Pedir pelo WhatsApp
         </button>
-        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, a equipe confirma com você pelo WhatsApp se a quarta escolhida está disponível. Nada fica salvo neste site.</p>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, a equipe confirma com você pelo WhatsApp se a quarta escolhida está disponível. Seus dados ficam <b>guardados pela MRVCHURCH para contato</b> da equipe com você.</p>
       </form>
     </section>
 
@@ -1175,6 +1196,75 @@ document.querySelectorAll('[data-goto]').forEach(function(b){
   var h = (location.hash||'').replace('#','');
   if(views.indexOf(h)>=0) goTo(h);
 })();
+
+/* ============ Registro dos cadastros (planilha da igreja) ============ */
+/* Antes de abrir o WhatsApp da Pastora Sheila, o cadastro é gravado no
+   registro da MRVCHURCH. Se a gravação falhar ou demorar, o WhatsApp
+   abre do mesmo jeito — o fluxo nunca trava por causa do registro. */
+var REGISTRO_URL = 'https://script.google.com/macros/s/AKfycbxmsiD8QnzZx0b2qqBihNmE8B_ehgbHEonXy0EZYNXxWESwcHIjHtJb8056FMgJGrsi/exec';
+function registrarCadastro(dados){
+  try{
+    /* text/plain evita a pré-verificação de CORS que o Apps Script não
+       responde; o corpo continua sendo o JSON do cadastro. */
+    return fetch(REGISTRO_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({
+        tipo: dados.tipo || '',
+        nome: dados.nome || '',
+        whatsapp: dados.whatsapp || '',
+        aceite: !!dados.aceite,
+        nascimento: dados.nascimento || '',
+        detalhes: dados.detalhes || ''
+      })
+    }).catch(function(){});
+  }catch(e){ return Promise.resolve(); }
+}
+function abrirWhatsAposRegistro(dados, url){
+  /* A janela abre já no toque (senão o navegador bloqueia como pop-up);
+     ela só navega para o WhatsApp depois da gravação — ou do limite de
+     espera, se o registro falhar ou demorar. */
+  var janela = null;
+  try{ janela = window.open('', '_blank'); }catch(e){}
+  if(janela){
+    try{ janela.opener = null; }catch(e){}
+    try{
+      janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" />'
+        + '<meta name="viewport" content="width=device-width, initial-scale=1" />'
+        + '<title>MRVCHURCH</title></head>'
+        + '<body style="margin:0;font-family:system-ui,sans-serif;background:#122c47;color:#f3ecd7;'
+        + 'display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px">'
+        + '<p style="font-size:1.05rem;line-height:1.6">Registrando seu cadastro<br />e abrindo o WhatsApp…</p>'
+        + '</body></html>');
+      janela.document.close();
+    }catch(e){}
+  }
+  var limite = new Promise(function(resolve){ setTimeout(resolve, 3500); });
+  Promise.race([registrarCadastro(dados), limite]).then(function(){
+    if(janela && !janela.closed){ janela.location.assign(url); }
+    else { window.open(url, '_blank'); }
+  });
+}
+function digitosWhats(tel){
+  var d = String(tel || '').replace(/\D/g, '');
+  if((d.length === 13 || d.length === 12) && d.indexOf('55') === 0) d = d.slice(2);
+  return d;
+}
+function valorCampo(id){
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+function ligarRegistroLink(el, montarDados){
+  if(!el) return;
+  el.addEventListener('click', function(ev){
+    if(ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    if(el.getAttribute('aria-disabled') === 'true') return;
+    abrirWhatsAposRegistro(montarDados(), el.href);
+  });
+}
 
 /* ============ Dois caminhos de visita (não confundir) ============ */
 /* “Minha primeira visita”: a pessoa vem à igreja — abre a seção de acolhimento no início. */
@@ -1487,7 +1577,7 @@ function minCard(m, liderancaAberta){
     + '<h3>'+esc(m.nome)+'</h3><p>'+esc(m.desc)+'</p>'
     + (liderancaAberta ? '' : '<p class="leader" style="margin-bottom:14px">Liderança: <b>'+esc(m.lider)+'</b></p>')
     + '<div style="margin-top:auto;padding-top:14px">'
-    + '<a class="btn btn-gold" style="width:100%" href="'+whatsEntrar(m.nome)+'" target="_blank" rel="noopener">Quero entrar no ministério</a>'
+    + '<a class="btn btn-gold" style="width:100%" href="'+whatsEntrar(m.nome)+'" target="_blank" rel="noopener" data-registro-servir="'+esc(m.nome)+'">Quero entrar no ministério</a>'
     + candidatura
     + (m.id==='visitas' ? '<button type="button" class="btn btn-navy" style="width:100%;margin-top:8px" data-min="'+m.id+'" data-abrir-visita="1">Quero receber uma visita</button>' : '')
     + '<button type="button" class="btn btn-outline" style="width:100%;margin-top:8px" data-min="'+m.id+'">Abrir área e montar escala</button>'
@@ -1523,6 +1613,33 @@ document.getElementById('minGrid2').innerHTML = MINISTERIOS_FORMACAO.map(functio
       + '<br /><span style="font-size:.88rem">O formulário também está logo abaixo de cada ministério com “Liderança ainda será selecionada”, já com o nome do ministério. Ao enviar, você recebe uma confirmação simples; o acompanhamento é reservado à Presidência.</span>';
   }
 })();
+
+/* ============ Registro: primeira visita, integração e servir ============ */
+ligarRegistroLink(document.getElementById('pvWhats'), function(){
+  var nomeCulto = document.getElementById('pvName').textContent;
+  var quando = document.getElementById('pvWhen').textContent;
+  return {tipo:'Primeira visita', nome:valorCampo('pvNome'), whatsapp:digitosWhats(valorCampo('pvTel')),
+    aceite:true, nascimento:'', detalhes:'Próximo culto: ' + nomeCulto + ' (' + quando + ')'};
+});
+ligarRegistroLink(document.getElementById('integrarWhats'), function(){
+  return {tipo:'Integração', nome:valorCampo('intNome'), whatsapp:digitosWhats(valorCampo('intTel')),
+    aceite:true, nascimento:'', detalhes:'Equipe de Recepção e Acolhimento — próximos passos da integração'};
+});
+ligarRegistroLink(document.getElementById('serveWhats'), function(){
+  var sel = document.getElementById('serveMinistry');
+  return {tipo:'Servir', nome:valorCampo('serveNome'), whatsapp:digitosWhats(valorCampo('serveTel')),
+    aceite:true, nascimento:'', detalhes:'Ministério: ' + (sel ? sel.value : '')};
+});
+/* “Quero entrar no ministério” nos cards e na área de cada ministério */
+document.addEventListener('click', function(ev){
+  var a = (ev.target && ev.target.closest) ? ev.target.closest('a[data-registro-servir]') : null;
+  if(!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault();
+  abrirWhatsAposRegistro(
+    {tipo:'Servir', nome:'', whatsapp:'', aceite:true, nascimento:'',
+     detalhes:'Ministério: ' + a.getAttribute('data-registro-servir')},
+    a.href);
+});
 
 /* ============ Escalas (salvas neste aparelho) ============ */
 var LS_KEY = 'mrvchurch_escalas_v1';
@@ -1569,6 +1686,7 @@ function abrirMinisterio(id){
     ? 'Liderança ainda será selecionada. Você pode entrar para participar da equipe e, logo abaixo, preencher o formulário de candidatura à liderança.'
     : 'Liderança: ' + minAtual.lider + '. Monte a escala do culto, salve neste celular e compartilhe com o grupo do ministério.';
   document.getElementById('minAreaEntrar').href = whatsEntrar(minAtual.nome);
+  document.getElementById('minAreaEntrar').setAttribute('data-registro-servir', minAtual.nome);
   var vagaBox = document.getElementById('minAreaVaga');
   var tallyFrame = document.getElementById('tallyFrame');
   if(vagaAberta){
@@ -1840,7 +1958,14 @@ document.getElementById('visitaForm').addEventListener('submit', function(ev){
   if(hora) linhas.push('Horário preferido: ' + hora.replace(':', 'h'));
   if(obs) linhas.push('Observação: ' + obs);
   linhas.push('Podem combinar comigo por aqui o dia e o horário da visita? Obrigado(a)!');
-  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+  var detalhesVisita = [];
+  if(dia) detalhesVisita.push('Dia preferido: ' + fmtData(dia));
+  if(hora) detalhesVisita.push('Horário preferido: ' + hora.replace(':', 'h'));
+  if(obs) detalhesVisita.push('Observação: ' + obs);
+  abrirWhatsAposRegistro(
+    {tipo:'Receber visita', nome:nome, whatsapp:digitos, aceite:true, nascimento:'',
+     detalhes:detalhesVisita.join('; ')},
+    'https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')));
 });
 
 /* ============ Cadastro → WhatsApp ============ */
@@ -1886,11 +2011,16 @@ document.getElementById('cadForm').addEventListener('submit', function(ev){
   if(!aceite){ falhar('Marque o aceite para a MRVCHURCH poder falar com você pelo WhatsApp.', document.getElementById('cadAceite')); return; }
   err.classList.remove('show');
   var linhas = ['CADASTRO — MRVCHURCH', 'Vínculo: ' + tipo, 'Nome: ' + nome, 'WhatsApp: ' + tel, 'Aceite de contato pelo WhatsApp: sim'];
+  var nascimentoFmt = '';
   if(tipo === 'Membro'){
     var p = nasc.split('-');
-    linhas.push('Data de nascimento: ' + ((p.length===3) ? p[2] + '/' + p[1] + '/' + p[0] : nasc));
+    nascimentoFmt = (p.length===3) ? p[2] + '/' + p[1] + '/' + p[0] : nasc;
+    linhas.push('Data de nascimento: ' + nascimentoFmt);
   }
-  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+  abrirWhatsAposRegistro(
+    {tipo:'Cadastro', nome:nome, whatsapp:digitos, aceite:aceite, nascimento:nascimentoFmt,
+     detalhes:'Vínculo: ' + tipo},
+    'https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')));
 });
 
 /* ============ Batismo e Quarta dos Adoradores → WhatsApp ============ */
@@ -1938,7 +2068,12 @@ document.getElementById('batismoForm').addEventListener('submit', function(ev){
   ];
   if(obs) linhas.push('Observação: ' + obs);
   linhas.push('Podem me passar os próximos passos e a preparação na Escola de Discípulos? Obrigado(a)!');
-  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+  var detalhesBatismo = ['Já frequenta a MRVCHURCH? ' + frequenta];
+  if(obs) detalhesBatismo.push('Observação: ' + obs);
+  abrirWhatsAposRegistro(
+    {tipo:'Batismo', nome:nome, whatsapp:digitosWhats(tel), aceite:true,
+     nascimento:p[2] + '/' + p[1] + '/' + p[0], detalhes:detalhesBatismo.join('; ')},
+    'https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')));
 });
 (function(){
   var dataEl = document.getElementById('adoData');
@@ -1978,7 +2113,13 @@ document.getElementById('adoracaoForm').addEventListener('submit', function(ev){
   ];
   if(obs) linhas.push('Observação: ' + obs);
   linhas.push('Podem confirmar comigo por aqui se essa quarta está disponível? Obrigado(a)!');
-  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+  var detalhesAdoracao = ['Tipo de adoração: ' + tipoEl.value,
+    'Quarta-feira desejada: ' + fmtData(data) + ', às 20h'];
+  if(obs) detalhesAdoracao.push('Observação: ' + obs);
+  abrirWhatsAposRegistro(
+    {tipo:'Quarta dos Adoradores', nome:nome, whatsapp:digitosWhats(tel), aceite:true,
+     nascimento:'', detalhes:detalhesAdoracao.join('; ')},
+    'https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')));
 });
 
 /* ============ Dízimo e oferta: copiar chave Pix ============ */
