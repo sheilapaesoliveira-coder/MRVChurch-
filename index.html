@@ -98,6 +98,7 @@ button,[role="button"],select,input,textarea,summary,label.chk{min-height:44px}
 .btn-navy{background:var(--navy);color:var(--cream)}
 .btn-outline{border-color:var(--line);color:var(--ink);background:var(--surface)}
 .btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 
 /* ---------- Sections ---------- */
 section.blk{padding:30px 0 6px}
@@ -321,6 +322,22 @@ details.admin>summary{cursor:pointer;font-weight:800;padding:16px 0;color:var(--
 form.cad label.aceite{display:flex}
 form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;padding:0;accent-color:var(--navy)}
 
+/* ---------- Batismo, adoração e dízimo ---------- */
+.adoracao-tipos label{min-width:calc(50% - 5px)}
+section.blk[id]{scroll-margin-top:78px}
+.pix-box{background:var(--navy-deep);color:var(--on-dark);border:1.5px solid var(--gold);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--shadow)}
+.pix-box .k{font-size:.72rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-bright)}
+.pix-box h3{font-size:clamp(1.7rem,5vw,2.4rem);margin:8px 0 6px;line-height:1.1}
+.pix-box h3 em{color:var(--gold-bright)}
+.pix-box p{color:#e6dec4;line-height:1.65;max-width:58ch;margin:0 auto 14px}
+.pix-box .versiculo-pix{font-family:"Playfair Display",serif;font-style:italic;font-size:1.12rem;color:var(--on-dark)}
+.pix-box .versiculo-pix span{display:block;font-family:"Manrope",sans-serif;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-bright);margin-top:6px}
+.pix-key{background:rgba(255,253,246,.97);color:#16283a;border-radius:14px;padding:16px 14px;margin:16px auto;max-width:520px}
+.pix-key span{display:block;font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8a6d1d;margin-bottom:6px}
+.pix-key b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(1.15rem,5.4vw,1.7rem);letter-spacing:.04em;word-break:break-all}
+.pix-box .pix-nota{font-size:.88rem;margin:14px auto 0}
+.copy-ok{font-weight:800;color:var(--gold-bright);min-height:1.4em;margin:10px 0 0}
+
 /* ---------- Bottom nav ---------- */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy-deep);border-top:2px solid var(--gold);padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
 .bottomnav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
@@ -408,8 +425,26 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
           <p>Servir é participar de uma equipe. Escolha o ministério: o <b>líder da área</b> acompanha seu interesse e conversa com você sobre os próximos passos.</p>
           <label for="serveMinistry" style="display:block;font-weight:800;margin-bottom:6px">Ministério em que quero servir</label>
           <select id="serveMinistry"></select>
-          <a class="btn btn-gold" id="serveWhats" href="https://wa.me/5511933621991?text=Ol%C3%A1%2C%20quero%20servir%20no%20minist%C3%A9rio%20de%20Louvor" target="_blank" rel="noopener">Quero servir</a>
-          <p style="font-size:.85rem;margin:12px 0 0">Abre o WhatsApp da Pastora Sheila já com o ministério escolhido — você pode editar a mensagem antes de enviar.</p>
+          <a class="btn btn-gold" id="serveWhats" href="https://wa.me/5511933621991" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Quero servir</a>
+          <p style="font-size:.85rem;margin:12px 0 0">Escolha um ministério para habilitar o botão. Ele abre o WhatsApp da Pastora Sheila já com o ministério escolhido na mensagem — você pode editar antes de enviar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="batismo-adoracao">
+      <div class="sec-head"><h2>Batismo e adoração</h2><div class="rule"></div></div>
+      <div class="grid c2">
+        <div class="path-card">
+          <span class="tag">Batismo</span>
+          <h3>Quero me batizar</h3>
+          <p>Decidiu dar esse passo de fé? Faça seu cadastro: a equipe caminha com você na preparação, na <b>Escola de Discípulos</b>, até o dia do batismo. Na agenda 2027, os batismos acontecem em <b>abril, julho, outubro e dezembro</b> — datas a confirmar.</p>
+          <div style="margin-top:14px"><button class="btn btn-navy" type="button" data-goto="cadastro" data-scroll="quero-me-batizar">Quero me batizar</button></div>
+        </div>
+        <div class="path-card">
+          <span class="tag">Quarta-feira · 20h</span>
+          <h3>Quarta dos Adoradores</h3>
+          <p>Quer apresentar uma adoração no <b>Culto de Adoradores</b>? Escolha o tipo — <b>louvor, dança, testemunho ou leitura</b> — e a quarta desejada. A equipe confirma com você pelo WhatsApp.</p>
+          <div style="margin-top:14px"><button class="btn btn-navy" type="button" data-goto="cadastro" data-scroll="quarta-adoradores">Quero apresentar uma adoração</button></div>
         </div>
       </div>
     </section>
@@ -490,6 +525,23 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         </div></div>
       </div>
     </section>
+
+    <section class="blk" id="dizimo-oferta">
+      <div class="sec-head"><h2>Dízimo e oferta</h2><div class="rule"></div></div>
+      <div class="pix-box">
+        <div class="k">Dízimo e oferta</div>
+        <h3>Eu sou <em>dizimista e ofertante</em></h3>
+        <p>Ser dizimista e ofertante é uma decisão de fé e gratidão: reconhecer que tudo vem de Deus e participar, com alegria, do sustento e da expansão da obra. Sem pressão e sem constrangimento — cada um, conforme propôs no coração.</p>
+        <p class="versiculo-pix">“Cada um contribua segundo propôs no seu coração; não com tristeza, ou por necessidade; porque Deus ama ao que dá com alegria.”<span>2 Coríntios 9:7</span></p>
+        <div class="pix-key">
+          <span>Chave Pix MRVCHURCH · CNPJ</span>
+          <b>24.846.555/0001-94</b>
+        </div>
+        <button type="button" class="btn btn-gold" data-copy-pix>Copiar chave Pix</button>
+        <p class="copy-ok" data-copy-ok aria-live="polite"></p>
+        <p class="pix-nota">Cole a chave no aplicativo do seu banco e, antes de confirmar, confira se o recebedor é a <b>MRVCHURCH</b>. Deus abençoe a sua semeadura.</p>
+      </div>
+    </section>
     <footer>
       <img class="foot-logo" src="data:image/webp;base64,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9dNEO0LjbJrXNr7SfhYcRSx0O//qRBmgIdc+yya1ZlkIwoJpf7k8M9P1vXzB1uBAULBD8TDGkzj/IohUYZK56k32haCZl0q6VPTOdcAfxjrZi0yyoc24ha/q7pZyEAloB93sYnL4jX/cAD4wAIWNwachTnZD8wBD3YCgAFhNUACJAQAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz48eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOklwdGM0eG1wRXh0PSJodHRwOi8vaXB0Yy5vcmcvc3RkL0lwdGM0eG1wRXh0LzIwMDgtMDItMjkvIiBJcHRjNHhtcEV4dDpEaWdpdGFsU291cmNlVHlwZT0iaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9kaWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYSIvPjwvcmRmOlJERj48L3g6eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==" alt="" width="54" height="54" loading="lazy" />
       <div class="fbrand">MRVCHURCH</div>
@@ -513,7 +565,7 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
       <div class="grid c2">
         <div class="note"><strong>Santa Ceia</strong> — no segundo domingo de cada mês, às 18h, no Culto da Família.</div>
         <div class="note"><strong>Culto no Lar (Intercessão)</strong> — no primeiro sábado de cada mês, das 15h às 16h30, <strong>exceto em janeiro</strong>, durante os 21 Dias de Consagração, salvo confirmação específica da Presidência. O endereço é definido pela liderança a cada mês.</div>
-        <div class="note"><strong>Batismo</strong> — em abril, julho, outubro e dezembro, com data a confirmar e cadastro prévio. Antes do batismo, acontece a Escola de Discípulos.</div>
+        <div class="note"><strong>Batismo</strong> — em abril, julho, outubro e dezembro, com data a confirmar e cadastro prévio. Antes do batismo, acontece a Escola de Discípulos.<div style="margin-top:12px"><button class="btn btn-gold" type="button" data-goto="cadastro" data-scroll="quero-me-batizar">Quero me batizar</button></div></div>
         <div class="note"><strong>Escola de Líderes</strong> — no terceiro sábado de março, junho, setembro e dezembro, às 20h. Presença obrigatória para a liderança.</div>
         <div class="note"><strong>Eventos</strong> — em geral no segundo ou último sábado, às 19h, salvo exceções indicadas no mês.</div>
         <div class="note"><strong>Orientações</strong> — apresentação de crianças com cadastro prévio; casamento com confirmação pastoral; visitas externas devem ser comunicadas ao pastor e à pastora antes.</div>
@@ -521,9 +573,17 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
     </section>
 
     <section class="blk">
+      <div class="sec-head"><h2>Dezembro de 2026</h2><div class="rule"></div></div>
+      <div class="note">
+        <strong>20 de dezembro, às 18h — Cantata de Natal “Nasceu o Salvador”.</strong> Uma noite de louvor e celebração do nascimento de Jesus, com ceia de confraternização ao final. Traga sua família e convide um amigo.<br />
+        <strong>31 de dezembro, às 22h — Culto da Virada.</strong> Vamos entrar em 2027, o Ano do Rompimento, juntos, em adoração e gratidão.
+      </div>
+    </section>
+
+    <section class="blk">
       <div class="sec-head"><h2>Janeiro · 21 dias de consagração</h2><div class="rule"></div></div>
       <div class="note">
-        De <strong>1º a 21 de janeiro</strong>: <strong>21 Dias de Consagração — Consagrar para Romper</strong>. Cada participante escolhe a hora de início das suas <strong>3 horas</strong>. Lives do Pastor Júnior às <strong>19h</strong> na segunda, terça, quinta, sexta e sábado, com entrega às 20h; quarta, entrega às 21h30 após o culto; domingo, às 20h após o Culto da Família. <strong>Entrega final: 21/01 às 20h, ao vivo.</strong> No dia <strong>24/01, às 18h</strong>, culto de gratidão e testemunhos.
+        De <strong>1º a 21 de janeiro</strong>: <strong>21 Dias de Consagração — Consagrar para Romper</strong>. Cada participante escolhe a hora de início das suas <strong>3 horas</strong>. Lives do Pastor Júnior às <strong>19h</strong> na segunda, terça, quinta, sexta e sábado, com entrega às 20h; quarta, entrega às 21h30 após o culto; domingo, às 20h após o Culto da Família. <strong>Em 21/01, a live do Pastor Júnior começa às 19h e a entrega final é às 20h, ao vivo.</strong> No dia <strong>24/01, às 18h</strong>, culto de gratidão e testemunhos.
         <div style="margin-top:14px"><button class="btn btn-gold" type="button" data-goto="21dias">Participar dos 21 Dias</button></div>
       </div>
     </section>
@@ -629,6 +689,24 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         </div>
       </section>
 
+      <section class="blk" id="visitaSection" hidden>
+        <div class="sec-head"><h2>Quero uma visita</h2><div class="rule"></div></div>
+        <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Que alegria poder ir até você! Conte pra gente qual <b>dia</b> e qual <b>horário</b> ficam melhores, e a equipe do Ministério de Visitas <b>confirma com você pelo WhatsApp</b> — o pedido aqui ainda não é uma confirmação automática, tá bom? Ao enviar, o WhatsApp da Pastora Sheila abre com seu pedido prontinho; é só conferir e apertar enviar lá.</p>
+        <form class="cad" id="visitaForm" novalidate>
+          <div class="form-err" id="visitaErr" role="alert"></div>
+          <div class="f"><label for="visNome">Seu nome *</label><input id="visNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+          <div class="f"><label for="visTel">Seu WhatsApp com DDD *</label><input id="visTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+          <div class="f"><label for="visDia">Dia preferido para a visita *</label><input id="visDia" type="date" required /></div>
+          <div class="f"><label for="visHora">Horário preferido *</label><input id="visHora" type="time" required /></div>
+          <div class="f"><label for="visObs">Quer contar alguma coisa pra gente? (opcional)</label><textarea id="visObs" placeholder="Ex.: é para oração pela minha família, prefiro no fim da tarde, moro no bairro..."></textarea></div>
+          <button type="submit" class="btn btn-gold" style="width:100%">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            Pedir visita pelo WhatsApp
+          </button>
+          <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, a equipe confirma com você pelo WhatsApp se o dia e o horário funcionam — e combinam juntos o melhor momento. Nada fica salvo neste site.</p>
+        </form>
+      </section>
+
       <section class="blk">
         <div class="note" style="border-color:var(--gold)">
           <strong>Como funciona a escala:</strong> monte a escala aqui, toque em <strong>Salvar escala</strong> e depois em <strong>Compartilhar</strong>.
@@ -636,7 +714,7 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
           Para valer, <strong>envie ao grupo do ministério no WhatsApp</strong> usando o botão de compartilhar de cada escala.
         </div>
         <div class="note" id="louvorConfirmNote" hidden style="margin-top:12px">
-          <strong>Louvor — confirmação de escala (prévia):</strong> cada pessoa encontra seu nome na escala salva abaixo e toca em <strong>“Confirmo”</strong> ou <strong>“Preciso trocar”</strong>. O líder vê, na mesma escala, quem confirmou, quem pediu troca e quem falta responder. As respostas ficam <strong>salvas neste aparelho</strong> — compartilhe a escala atualizada no grupo para a equipe acompanhar.
+          <strong>Louvor — confirmação de escala:</strong> cada pessoa encontra seu nome na escala salva abaixo e toca em <strong>“Confirmo”</strong> ou <strong>“Preciso trocar”</strong>. O líder vê, na mesma escala, quem confirmou, quem pediu troca e quem falta responder. As respostas ficam <strong>salvas neste aparelho</strong> — compartilhe a escala atualizada no grupo para a equipe acompanhar.
         </div>
       </section>
 
@@ -720,8 +798,59 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, o WhatsApp abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, a equipe da igreja recebe seu cadastro.</p>
       </form>
     </section>
+    <section class="blk" id="quero-me-batizar">
+      <div class="sec-head"><h2>Quero me batizar</h2><div class="rule"></div></div>
+      <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Que alegria saber da sua decisão! O batismo é um passo de fé e de obediência a Jesus — e você não caminha sozinho: antes do batismo, acontece a <b>Escola de Discípulos</b>, para preparar você com carinho. Na agenda 2027, os batismos acontecem em <b>abril, julho, outubro e dezembro</b>, com <b>data a confirmar</b> e cadastro prévio. Preencha abaixo: ao enviar, o <b>WhatsApp da Pastora Sheila</b> abre com seu cadastro prontinho — é só conferir e apertar enviar lá. A equipe confirma os próximos passos com você.</p>
+      <form class="cad" id="batismoForm" novalidate>
+        <div class="form-err" id="batismoErr" role="alert"></div>
+        <div class="f"><label for="batNome">Nome completo *</label><input id="batNome" type="text" autocomplete="name" placeholder="Seu nome" /></div>
+        <div class="f"><label for="batTel">WhatsApp com DDD *</label><input id="batTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+        <div class="f"><label for="batNasc">Data de nascimento *</label><input id="batNasc" type="date" /></div>
+        <div class="f">
+          <label for="batFrequenta">Você já frequenta a MRVCHURCH? *</label>
+          <select id="batFrequenta" required>
+            <option value="" selected>Selecione uma opção</option>
+            <option value="Sim, já frequento">Sim, já frequento</option>
+            <option value="Ainda não, estou conhecendo">Ainda não, estou conhecendo</option>
+          </select>
+        </div>
+        <div class="f"><label for="batObs">Quer contar alguma coisa pra gente? (opcional)</label><textarea id="batObs" placeholder="Ex.: é para o meu filho, tenho uma dúvida sobre a preparação, prefiro o batismo de abril..."></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Enviar cadastro de batismo pelo WhatsApp
+        </button>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Ao tocar, o WhatsApp da Pastora Sheila abre com seus dados escritos na mensagem. Confira e aperte enviar lá — pronto, seu cadastro chega para a equipe. Nada fica salvo neste site.</p>
+      </form>
+    </section>
+
+    <section class="blk" id="quarta-adoradores">
+      <div class="sec-head"><h2>Quarta dos Adoradores</h2><div class="rule"></div></div>
+      <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Toda <b>quarta-feira, às 20h</b>, o Culto de Adoradores abre espaço para a igreja adorar junta. Quer <b>apresentar uma adoração</b>? Escolha o tipo — <b>louvor, dança, testemunho ou leitura</b> — e a quarta desejada. Ao enviar, o <b>WhatsApp da Pastora Sheila</b> abre com seu pedido prontinho; a equipe <b>confirma com você</b> se aquela quarta está disponível — o pedido aqui ainda não é uma confirmação automática, tá bom?</p>
+      <form class="cad" id="adoracaoForm" novalidate>
+        <div class="form-err" id="adoracaoErr" role="alert"></div>
+        <div class="f">
+          <label>Qual adoração você vai apresentar? *</label>
+          <div class="radio-row adoracao-tipos" role="radiogroup" aria-label="Tipo de adoração">
+            <label><input type="radio" name="adoracaoTipo" value="Louvor" /> Louvor</label>
+            <label><input type="radio" name="adoracaoTipo" value="Dança" /> Dança</label>
+            <label><input type="radio" name="adoracaoTipo" value="Testemunho" /> Testemunho</label>
+            <label><input type="radio" name="adoracaoTipo" value="Leitura" /> Leitura</label>
+          </div>
+        </div>
+        <div class="f"><label for="adoNome">Seu nome *</label><input id="adoNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+        <div class="f"><label for="adoTel">Seu WhatsApp com DDD *</label><input id="adoTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+        <div class="f"><label for="adoData">Quarta-feira desejada *</label><input id="adoData" type="date" required /></div>
+        <div class="f"><label for="adoObs">Quer adiantar alguma coisa? (opcional)</label><textarea id="adoObs" placeholder="Ex.: nome do louvor, texto da leitura, é uma dança com a equipe..."></textarea></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          Pedir pelo WhatsApp
+        </button>
+        <p style="font-size:.85rem;color:var(--ink-soft);margin:12px 0 0;line-height:1.55">Depois do envio, a equipe confirma com você pelo WhatsApp se a quarta escolhida está disponível. Nada fica salvo neste site.</p>
+      </form>
+    </section>
+
     <section class="blk">
-      <div class="note"><strong>Apresentação de crianças e batismo</strong> também pedem cadastro prévio: faça o cadastro aqui e, ao abrir o WhatsApp da igreja, complete a mensagem dizendo o que você deseja. Para <strong>casamento</strong>, é preciso confirmação pastoral — fale com os pastores pelos contatos da aba “Mais”.</div>
+      <div class="note"><strong>Apresentação de crianças</strong> também pede cadastro prévio: faça o cadastro aqui e, ao abrir o WhatsApp da igreja, complete a mensagem dizendo o que você deseja. Para <strong>casamento</strong>, é preciso confirmação pastoral — fale com os pastores pelos contatos da aba “Mais”.</div>
     </section>
     <footer><img class="foot-logo" src="data:image/webp;base64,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9dNEO0LjbJrXNr7SfhYcRSx0O//qRBmgIdc+yya1ZlkIwoJpf7k8M9P1vXzB1uBAULBD8TDGkzj/IohUYZK56k32haCZl0q6VPTOdcAfxjrZi0yyoc24ha/q7pZyEAloB93sYnL4jX/cAD4wAIWNwachTnZD8wBD3YCgAFhNUACJAQAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz48eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOklwdGM0eG1wRXh0PSJodHRwOi8vaXB0Yy5vcmcvc3RkL0lwdGM0eG1wRXh0LzIwMDgtMDItMjkvIiBJcHRjNHhtcEV4dDpEaWdpdGFsU291cmNlVHlwZT0iaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9kaWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYSIvPjwvcmRmOlJERj48L3g6eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==" alt="" width="54" height="54" loading="lazy" />
       <div class="fbrand">MRVCHURCH</div>Estamos felizes por você estar aqui.</footer>
@@ -757,7 +886,7 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
       <div class="c21-panel">
         <div class="c21-num">Ação 1</div>
         <h3>Relógio da Consagração</h3>
-        <p>Escolha a hora de início das suas <b>3 horas</b>. Nesta prévia, o horário padrão inicial é <b>8h às 11h</b>; você pode trocar para outra hora, confirmar e ainda ajustar um dia específico.</p>
+        <p>Escolha a hora de início das suas <b>3 horas</b>. O horário padrão inicial é <b>8h às 11h</b>; você pode trocar para outra hora, confirmar e ainda ajustar um dia específico.</p>
 
         <div class="clock-wrap">
           <div class="clock-face" aria-hidden="true">
@@ -792,7 +921,7 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
           <button type="button" class="btn btn-navy" id="overrideSave">Salvar alteração deste dia</button>
           <div id="overrideList" style="margin-top:12px"></div>
         </details>
-        <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.6;margin-top:16px"><b>Onde fica salvo nesta prévia:</b> somente neste aparelho e neste navegador. A escolha reaparece quando você voltar por este mesmo aparelho, mas ainda não é enviada à igreja. Antes de publicar, a Presidência precisa definir se haverá login para guardar a escolha na conta do participante.</p>
+        <p style="font-size:.9rem;color:var(--ink-soft);line-height:1.6;margin-top:16px">O horário escolhido fica salvo neste aparelho e neste navegador.</p>
       </div>
     </section>
 
@@ -811,9 +940,9 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
           <div class="day-number"><span>Dia</span><b id="dayNumber">1</b><span id="dayDate">1º de janeiro</span></div>
           <div class="theme-box">
             <span class="tag" id="dayWeekday">Sexta-feira</span>
-            <h4 id="dayTheme">Tema a ser cadastrado pela Presidência</h4>
-            <p><b>Referência bíblica:</b> <span id="dayReference">a cadastrar</span></p>
-            <p><b>Motivo de oração:</b> <span id="dayPrayer">a cadastrar</span></p>
+            <h4 id="dayTheme">A campanha começa em 1º de janeiro</h4>
+            <p id="dayRefRow" hidden><b>Referência bíblica:</b> <span id="dayReference"></span></p>
+            <p id="dayPrayerRow" hidden><b>Motivo de oração:</b> <span id="dayPrayer"></span></p>
             <p><b>Entrega:</b> <span id="dayDelivery"></span></p>
           </div>
         </div>
@@ -822,8 +951,8 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         <ul class="timeline" id="daySchedule"></ul>
         <div id="dayLiveAction"></div>
         <div class="saved-box" id="finalDayNote" hidden>
-          <strong>Entrega final — 21 de janeiro, às 20h, ao vivo.</strong><br />
-          <b>Proposta para validação da Presidência:</b> uma única transmissão das 19h às 20h, encerrando com a entrega final às 20h.
+          <strong>21 de janeiro:</strong> a live do Pastor Júnior começa às <b>19h</b>.<br />
+          <strong>Entrega final às 20h, ao vivo</strong> — encerramento dos 21 Dias de Consagração.
         </div>
 
         <details class="admin" id="daysDetails">
@@ -834,14 +963,14 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
 
         <details class="admin" id="presidencyThemes">
           <summary>Área da Presidência — cadastrar os 21 temas</summary>
-          <p style="color:var(--ink-soft);line-height:1.6">Preencha tema, referência bíblica e motivo de oração de cada dia e salve tudo de uma vez. Os temas ainda não fornecidos ficam como campos editáveis. <b>Nesta prévia, o cadastro fica salvo somente neste aparelho</b> e não aparece para os participantes; a publicação para todos e a permissão exclusiva da Presidência precisam ser ligadas ao sistema oficial antes do lançamento.</p>
+          <p style="color:var(--ink-soft);line-height:1.6">Preencha tema, referência bíblica e motivo de oração de cada dia e salve tudo de uma vez. Os temas ainda não definidos ficam como campos editáveis.</p>
           <div class="field">
             <label for="themesBulk">Colar os 21 temas de uma vez (opcional)</label>
             <textarea id="themesBulk" placeholder="Uma linha por dia, neste formato:&#10;1 | Tema | Isaías 54:2 | Motivo de oração&#10;2 | Tema | Referência | Motivo de oração"></textarea>
           </div>
           <button type="button" class="btn btn-outline" id="themesBulkApply">Preencher os campos com o texto colado</button>
           <div id="themesEditor" style="margin-top:10px"></div>
-          <button type="button" class="btn btn-gold" id="themesSave" style="width:100%;margin-top:8px">Salvar os 21 temas nesta prévia</button>
+          <button type="button" class="btn btn-gold" id="themesSave" style="width:100%;margin-top:8px">Salvar os 21 temas</button>
           <p class="status-line" id="themesStatus" aria-live="polite"></p>
         </details>
       </div>
@@ -854,7 +983,7 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         <h3>Meu Projeto de Vida 2027</h3>
         <p>Escolha as áreas que deseja trabalhar. Para cada área, responda com sinceridade diante de Deus. Você pode salvar, voltar depois e editar.</p>
         <div class="saved-box">
-          <strong>Privacidade nesta prévia:</strong> seu projeto fica salvo <b>somente neste aparelho e neste navegador</b>. Ele não é enviado à igreja, à Presidência ou a outros participantes. Quem tiver acesso a este aparelho poderá abrir esta página, por isso a versão publicada precisa de acesso pessoal do participante para restringir leitura e edição somente a ele.
+          Seu projeto fica salvo <b>somente neste aparelho e neste navegador</b>. Ele não é enviado à igreja, à Presidência ou a outros participantes.
         </div>
 
         <h4 class="serif" style="font-size:1.3rem;margin:20px 0 4px">Áreas do meu projeto</h4>
@@ -869,14 +998,6 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
       </div>
     </section>
 
-    <section class="blk">
-      <div class="note" style="border-color:var(--gold)">
-        <strong>Para revisão da Presidência:</strong> confiram a proposta do dia 21 (transmissão única das 19h às 20h, com entrega final às 20h), cadastrem os temas quando estiverem prontos e definam o acesso pessoal dos participantes antes de publicar.
-        <p style="margin:12px 0 6px"><strong>Endereço próprio proposto para o QR Code da folha impressa:</strong></p>
-        <div class="qr-url">mrvchurch.com.br/21-dias-de-consagracao</div>
-        <p style="margin:10px 0 0">Nesta prévia, a página abre pelo botão da home e pelo endereço interno <b>mrvchurch.com.br/#21dias</b>. <b>Não imprimir o QR Code ainda:</b> primeiro é preciso publicar a rota <b>/21-dias-de-consagracao</b> no site oficial e testar o acesso direto pelo celular.</p>
-      </div>
-    </section>
 
     <footer>
       <img class="foot-logo" src="data:image/webp;base64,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9dNEO0LjbJrXNr7SfhYcRSx0O//qRBmgIdc+yya1ZlkIwoJpf7k8M9P1vXzB1uBAULBD8TDGkzj/IohUYZK56k32haCZl0q6VPTOdcAfxjrZi0yyoc24ha/q7pZyEAloB93sYnL4jX/cAD4wAIWNwachTnZD8wBD3YCgAFhNUACJAQAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz48eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiIHhtbG5zOklwdGM0eG1wRXh0PSJodHRwOi8vaXB0Yy5vcmcvc3RkL0lwdGM0eG1wRXh0LzIwMDgtMDItMjkvIiBJcHRjNHhtcEV4dDpEaWdpdGFsU291cmNlVHlwZT0iaHR0cDovL2N2LmlwdGMub3JnL25ld3Njb2Rlcy9kaWdpdGFsc291cmNldHlwZS90cmFpbmVkQWxnb3JpdGhtaWNNZWRpYSIvPjwvcmRmOlJERj48L3g6eG1wbWV0YT48P3hwYWNrZXQgZW5kPSJ3Ij8+AA==" alt="" width="54" height="54" loading="lazy" />
@@ -923,6 +1044,10 @@ form.cad .aceite input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;paddi
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <div><b>WhatsApp da igreja</b><span>(11) 93362-1991 · atendimento da secretaria</span></div><span class="go">Chamar →</span>
       </a>
+      <button type="button" class="list-link" data-goto="inicio" data-scroll="dizimo-oferta" style="width:100%;font:inherit;text-align:left;cursor:pointer;color:var(--ink)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.8-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.8 12C19.5 16.4 12 21 12 21Z"/></svg>
+        <div><b>Dízimo e oferta</b><span>Eu sou dizimista e ofertante · chave Pix da MRVCHURCH</span></div><span class="go">Ver chave →</span>
+      </button>
     </section>
 
     <section class="blk">
@@ -1016,7 +1141,14 @@ document.querySelectorAll('[data-nav]').forEach(function(b){
   b.addEventListener('click', function(){ goTo(b.getAttribute('data-nav')); });
 });
 document.querySelectorAll('[data-goto]').forEach(function(b){
-  b.addEventListener('click', function(){ goTo(b.getAttribute('data-goto')); });
+  b.addEventListener('click', function(){
+    goTo(b.getAttribute('data-goto'));
+    var alvo = b.getAttribute('data-scroll');
+    if(alvo){
+      var el = document.getElementById(alvo);
+      if(el) setTimeout(function(){ el.scrollIntoView({behavior:'instant', block:'start'}); }, 60);
+    }
+  });
 });
 (function(){
   var h = (location.hash||'').replace('#','');
@@ -1053,7 +1185,8 @@ function tick(){
   var hh = Math.floor(diff%86400000/3600000);
   var mm = Math.floor(diff%3600000/60000);
   var ss = Math.floor(diff%60000/1000);
-  document.getElementById('nextName').textContent = p.culto.nome;
+  var ehCantata = (p.data.getFullYear()===2026 && p.data.getMonth()===11 && p.data.getDate()===20);
+  document.getElementById('nextName').textContent = ehCantata ? 'Cantata de Natal — “Nasceu o Salvador”' : p.culto.nome;
   var dataFmt = p.data.toLocaleDateString('pt-BR',{weekday:'long', day:'numeric', month:'long'});
   document.getElementById('nextWhen').textContent = dataFmt.charAt(0).toUpperCase()+dataFmt.slice(1) + ' · ' + p.culto.quando.split('· ')[1] + ' · Rua Climério Rêgo, 140 — Vila Lavínia';
   document.getElementById('cdD').textContent = dd;
@@ -1076,7 +1209,7 @@ var MESES = [
  {n:'01', nome:'Janeiro', tema:'Rompendo para viver o novo', vers:'Isaías 43:19', min:'Intercessão', comp:'Consagrar', ev:[
    ['10/01','Santa Ceia · Culto da Família, 18h'],
    ['01–21/01','21 Dias de Consagração — “Consagrar para Romper”, com programação diária própria (lives, cultos e entregas conforme o dia)'],
-   ['21/01','Entrega final do propósito · live às 20h'],
+   ['21/01','Live do Pastor Júnior às 19h · entrega final do propósito às 20h'],
    ['24/01','Culto de gratidão e testemunhos · 18h']]},
  {n:'02', nome:'Fevereiro', tema:'Rompendo com as distrações', vers:'1 Samuel 3:10', min:'Jovens', comp:'Restaurar', ev:[
    ['06/02','Culto no Lar (Intercessão) · 15h–16h30'],
@@ -1176,7 +1309,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     var dow = d.getDay();
     if(campanha(d)){
       var n = d.getDate();
-      if(n===21) add(d,19*60,'19h–20h','21 Dias · Dia 21 — Entrega final ao vivo','Transmissão das 19h às 20h, encerrando com a entrega final às 20h.');
+      if(n===21) add(d,19*60,'19h · entrega às 20h','21 Dias · Dia 21 — Live e entrega final','Live do Pastor Júnior começa às 19h; entrega final às 20h, ao vivo.');
       else if(dow===3) add(d,20*60,'20h','21 Dias · Dia '+n+' — Culto e entrega','Culto às 20h; entrega às 21h30, no fim do culto.');
       else if(dow===6) add(d,9*60,'9h e 19h','21 Dias · Dia '+n+' — Consagração e live','Consagração presencial às 9h; live do Pastor Júnior das 19h às 20h, com entrega no encerramento.');
       else if(dow===0) add(d,18*60,'18h','21 Dias · Dia '+n+' — Culto da Família e entrega','Culto da Família às 18h; entrega às 20h, no fim do culto.');
@@ -1184,11 +1317,12 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     } else {
       if(dow===3) add(d,20*60,'20h','Culto de Adoradores','Quarta-feira · transmissão ao vivo no YouTube.');
       if(dow===6) add(d,9*60,'9h','Consagração','Sábado de manhã, na MRVCHURCH.');
-      if(dow===0) add(d,18*60,'18h','Culto da Família','Domingo · transmissão ao vivo no YouTube.');
+      /* 20/12/2026: programação única às 18h (Cantata de Natal, abaixo) — não duplicar com o Culto da Família */
+      if(dow===0 && !(d.getFullYear()===2026 && d.getMonth()===11 && d.getDate()===20)) add(d,18*60,'18h','Culto da Família','Domingo · transmissão ao vivo no YouTube.');
     }
   }
   /* Eventos confirmados de dezembro de 2026 */
-  add(new Date(2026,11,20),18*60,'18h','Cantata de Natal — “Nasceu o Salvador”','Noite de louvor e celebração do nascimento de Jesus.');
+  add(new Date(2026,11,20),18*60,'18h','Cantata de Natal — “Nasceu o Salvador”','Noite de louvor e celebração do nascimento de Jesus, com ceia de confraternização ao final.');
   add(new Date(2026,11,31),22*60,'22h','Culto da Virada','Entrando em 2027 — o Ano do Rompimento — em adoração e gratidão.');
   /* Eventos com data fechada da Agenda 2027 (sem gerar visitas/Cultos nos Lares por regra geral:
      só entra o que está registrado, com data; “a confirmar” fica só na agenda completa) */
@@ -1253,7 +1387,8 @@ var MINISTERIOS_FORMACAO = [
   {id:'evangelismo', nome:'Evangelismo',      lider:'Liderança ainda será selecionada', icon:'book',  desc:'Impacto evangelístico e o projeto Uma Vida para Cristo.'},
   {id:'midia',       nome:'Mídia',            lider:'Liderança ainda será selecionada', icon:'video', desc:'Transmissão ao vivo, som, projeção, fotos e redes sociais da igreja.'},
   {id:'surda',       nome:'Comunidade Surda', lider:'Liderança ainda será selecionada', icon:'hands', desc:'Acessibilidade e inclusão em Libras nos cultos e eventos.'},
-  {id:'missoes',     nome:'Missões',          lider:'Liderança ainda será selecionada', icon:'globe', desc:'Apoio e intercessão por missões e missionários.'}
+  {id:'missoes',     nome:'Missões',          lider:'Liderança ainda será selecionada', icon:'globe', desc:'Apoio e intercessão por missões e missionários.'},
+  {id:'visitas',     nome:'Ministério de Visitas', lider:'Liderança ainda será selecionada', icon:'heart', desc:'Visita e acolhe pessoas e famílias, levando oração e cuidado até a casa de quem pede. Quer receber uma visita? Abra a área deste ministério e conte o dia e o horário que ficam melhores para você.'}
 ];
 var TODOS_MIN = MINISTERIOS.concat(MINISTERIOS_FORMACAO);
 var TALLY_LIDERANCA = 'https://tally.so/r/Nqo92B';
@@ -1262,11 +1397,14 @@ function inscricoesLiderancaAbertas(){
   var hoje = new Date(n.getFullYear(), n.getMonth(), n.getDate());
   return hoje >= new Date(2027,0,8);
 }
+function refMinisterio(nome){
+  return nome.indexOf('Ministério') === 0 ? 'no ' + nome : 'no ministério de ' + nome;
+}
 function whatsServir(nome){
-  return 'https://wa.me/5511933621991?text=' + encodeURIComponent('Olá, quero servir no ministério de ' + nome);
+  return 'https://wa.me/5511933621991?text=' + encodeURIComponent('Olá, quero servir ' + refMinisterio(nome));
 }
 function whatsEntrar(nome){
-  return 'https://wa.me/5511933621991?text=' + encodeURIComponent('Olá, quero entrar no ministério de ' + nome);
+  return 'https://wa.me/5511933621991?text=' + encodeURIComponent('Olá, quero entrar ' + refMinisterio(nome));
 }
 function tallyUrl(nome){
   return TALLY_LIDERANCA + '?ministerio=' + encodeURIComponent(nome);
@@ -1297,6 +1435,7 @@ function minCard(m, liderancaAberta){
     + '<div style="margin-top:auto;padding-top:14px">'
     + '<a class="btn btn-gold" style="width:100%" href="'+whatsEntrar(m.nome)+'" target="_blank" rel="noopener">Quero entrar no ministério</a>'
     + candidatura
+    + (m.id==='visitas' ? '<button type="button" class="btn btn-navy" style="width:100%;margin-top:8px" data-min="'+m.id+'" data-abrir-visita="1">Quero uma visita</button>' : '')
     + '<button type="button" class="btn btn-outline" style="width:100%;margin-top:8px" data-min="'+m.id+'">Abrir área e montar escala</button>'
     + '</div></div></article>';
 }
@@ -1306,8 +1445,19 @@ document.getElementById('minGrid2').innerHTML = MINISTERIOS_FORMACAO.map(functio
   var sel = document.getElementById('serveMinistry');
   var link = document.getElementById('serveWhats');
   if(sel && link){
-    sel.innerHTML = TODOS_MIN.map(function(m){ return '<option value="'+esc(m.nome)+'">'+esc(m.nome)+'</option>'; }).join('');
-    function atualizar(){ link.href = whatsServir(sel.value); }
+    sel.innerHTML = '<option value="" selected>Selecione um ministério</option>'
+      + TODOS_MIN.map(function(m){ return '<option value="'+esc(m.nome)+'">'+esc(m.nome)+'</option>'; }).join('');
+    function atualizar(){
+      if(sel.value){
+        link.href = whatsServir(sel.value);
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('tabindex');
+      } else {
+        link.href = 'https://wa.me/5511933621991';
+        link.setAttribute('aria-disabled','true');
+        link.setAttribute('tabindex','-1');
+      }
+    }
     sel.addEventListener('change', atualizar); atualizar();
   }
   var st = document.getElementById('tallyStatus');
@@ -1357,7 +1507,9 @@ function abrirMinisterio(id){
   if(!minAtual) return;
   document.getElementById('min-list').hidden = true;
   document.getElementById('min-area').hidden = false;
-  document.getElementById('minAreaName').textContent = 'Ministério · ' + minAtual.nome;
+  document.getElementById('minAreaName').textContent = minAtual.nome.indexOf('Ministério') === 0 ? minAtual.nome : 'Ministério · ' + minAtual.nome;
+  var visitaSec = document.getElementById('visitaSection');
+  if(visitaSec) visitaSec.hidden = (minAtual.id !== 'visitas');
   var vagaAberta = ehLiderancaAberta(minAtual);
   document.getElementById('minAreaLeader').textContent = vagaAberta
     ? 'Liderança ainda será selecionada. Você pode entrar para participar da equipe e, logo abaixo, preencher o formulário de candidatura à liderança.'
@@ -1367,9 +1519,10 @@ function abrirMinisterio(id){
   var tallyFrame = document.getElementById('tallyFrame');
   if(vagaAberta){
     vagaBox.hidden = false;
+    var nomeVaga = minAtual.nome.indexOf('Ministério') === 0 ? 'do <b>' + esc(minAtual.nome) + '</b>' : 'do ministério de <b>' + esc(minAtual.nome) + '</b>';
     document.getElementById('minAreaVagaTexto').innerHTML = inscricoesLiderancaAbertas()
-      ? '<b>Inscrições abertas</b> para a vaga de liderança do ministério de <b>' + esc(minAtual.nome) + '</b>. Preencha o formulário logo abaixo; a candidatura é avaliada pela Presidência.'
-      : '<b>Inscrições abrem em 8 de janeiro de 2027.</b> O formulário de candidatura à liderança do ministério de <b>' + esc(minAtual.nome) + '</b> já está acessível logo abaixo para conferência; a seleção é feita pela Presidência.';
+      ? '<b>Inscrições abertas</b> para a vaga de liderança ' + nomeVaga + '. Preencha o formulário logo abaixo; a candidatura é avaliada pela Presidência.'
+      : '<b>Inscrições abrem em 8 de janeiro de 2027.</b> O formulário de candidatura à liderança ' + nomeVaga + ' já está acessível logo abaixo para conferência; a seleção é feita pela Presidência.';
     document.getElementById('minAreaFormBtn').href = tallyUrl(minAtual.nome);
     tallyFrame.src = tallyUrl(minAtual.nome);
   } else {
@@ -1385,7 +1538,13 @@ function abrirMinisterio(id){
   window.scrollTo({top:0});
 }
 document.querySelectorAll('[data-min]').forEach(function(b){
-  b.addEventListener('click', function(){ abrirMinisterio(b.getAttribute('data-min')); });
+  b.addEventListener('click', function(){
+    abrirMinisterio(b.getAttribute('data-min'));
+    if(b.getAttribute('data-abrir-visita')){
+      var sec = document.getElementById('visitaSection');
+      if(sec) setTimeout(function(){ sec.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+    }
+  });
 });
 document.getElementById('minBack').addEventListener('click', function(){
   document.getElementById('min-area').hidden = true;
@@ -1588,6 +1747,51 @@ document.getElementById('escalaForm').addEventListener('submit', function(ev){
   if(list) list.scrollIntoView({behavior:'smooth', block:'start'});
 });
 
+/* ============ Ministério de Visitas → pedido de visita no WhatsApp ============ */
+(function(){
+  var diaEl = document.getElementById('visDia');
+  if(diaEl){
+    var n = agoraSP();
+    var mm = String(n.getMonth()+1), dd = String(n.getDate());
+    diaEl.min = n.getFullYear() + '-' + (mm.length<2?'0':'') + mm + '-' + (dd.length<2?'0':'') + dd;
+  }
+})();
+document.getElementById('visitaForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var err = document.getElementById('visitaErr');
+  function falhar(msg, campo){
+    err.textContent = msg; err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth', block:'center'});
+    if(campo) campo.focus();
+  }
+  var nomeEl = document.getElementById('visNome'), telEl = document.getElementById('visTel');
+  var diaEl = document.getElementById('visDia'), horaEl = document.getElementById('visHora');
+  var nome = nomeEl.value.trim(), tel = telEl.value.trim();
+  var dia = diaEl.value, hora = horaEl.value;
+  var obs = document.getElementById('visObs').value.trim();
+  if(!nome){ falhar('Conte pra gente o seu nome.', nomeEl); return; }
+  var digitos = tel.replace(/\D/g,'');
+  if((digitos.length===13 || digitos.length===12) && digitos.indexOf('55')===0) digitos = digitos.slice(2);
+  var ddd = parseInt(digitos.slice(0,2),10);
+  if((digitos.length!==10 && digitos.length!==11) || !(ddd>=11 && ddd<=99)){
+    falhar('Confira seu WhatsApp com DDD: exemplo (11) 90000-0000.', telEl); return;
+  }
+  if(!dia){ falhar('Escolha o dia preferido para a visita.', diaEl); return; }
+  if(!hora){ falhar('Escolha o horário preferido para a visita.', horaEl); return; }
+  err.classList.remove('show');
+  var horaFmt = hora.replace(':', 'h');
+  var linhas = [
+    'Olá! Quero uma visita do Ministério de Visitas da MRVCHURCH.',
+    'Nome: ' + nome,
+    'Meu WhatsApp: ' + tel,
+    'Dia preferido: ' + fmtData(dia),
+    'Horário preferido: ' + horaFmt
+  ];
+  if(obs) linhas.push('Observação: ' + obs);
+  linhas.push('Podem confirmar comigo por aqui se esse dia e horário funcionam? Obrigado(a)!');
+  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+});
+
 /* ============ Cadastro → WhatsApp ============ */
 /* Vínculo obrigatório, sem pré-seleção. Visitante/deseja conhecer:
    só nome, WhatsApp com DDD e aceite. Nascimento só para membro;
@@ -1638,7 +1842,120 @@ document.getElementById('cadForm').addEventListener('submit', function(ev){
   window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
 });
 
-/* ============ 21 Dias de Consagração (prévia) ============ */
+/* ============ Batismo e Quarta dos Adoradores → WhatsApp ============ */
+function telValido(tel){
+  var digitos = tel.replace(/\D/g,'');
+  if((digitos.length===13 || digitos.length===12) && digitos.indexOf('55')===0) digitos = digitos.slice(2);
+  var ddd = parseInt(digitos.slice(0,2),10);
+  return (digitos.length===10 || digitos.length===11) && ddd>=11 && ddd<=99;
+}
+function idadeDe(iso){
+  var p = iso.split('-'); if(p.length!==3) return null;
+  var nasc = new Date(+p[0], +p[1]-1, +p[2]);
+  var hoje = agoraSP();
+  var idade = hoje.getFullYear() - nasc.getFullYear();
+  if(hoje.getMonth() < nasc.getMonth() || (hoje.getMonth()===nasc.getMonth() && hoje.getDate() < nasc.getDate())) idade--;
+  return idade;
+}
+document.getElementById('batismoForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var err = document.getElementById('batismoErr');
+  function falhar(msg, campo){
+    err.textContent = msg; err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth', block:'center'});
+    if(campo) campo.focus();
+  }
+  var nomeEl = document.getElementById('batNome'), telEl = document.getElementById('batTel');
+  var nascEl = document.getElementById('batNasc'), freqEl = document.getElementById('batFrequenta');
+  var nome = nomeEl.value.trim(), tel = telEl.value.trim();
+  var nasc = nascEl.value, frequenta = freqEl.value;
+  var obs = document.getElementById('batObs').value.trim();
+  if(!nome){ falhar('Conte pra gente o seu nome completo.', nomeEl); return; }
+  if(!telValido(tel)){ falhar('Confira seu WhatsApp com DDD: exemplo (11) 90000-0000.', telEl); return; }
+  if(!nasc){ falhar('Preencha a data de nascimento.', nascEl); return; }
+  var idade = idadeDe(nasc);
+  if(idade===null || idade<0 || idade>120){ falhar('Confira a data de nascimento.', nascEl); return; }
+  if(!frequenta){ falhar('Conte pra gente se você já frequenta a MRVCHURCH.', freqEl); return; }
+  err.classList.remove('show');
+  var p = nasc.split('-');
+  var linhas = [
+    'Olá! Quero me batizar na MRVCHURCH.',
+    'Nome: ' + nome,
+    'Meu WhatsApp: ' + tel,
+    'Data de nascimento: ' + p[2] + '/' + p[1] + '/' + p[0] + ' (' + idade + (idade===1 ? ' ano' : ' anos') + ')',
+    'Já frequenta a MRVCHURCH? ' + frequenta
+  ];
+  if(obs) linhas.push('Observação: ' + obs);
+  linhas.push('Podem me passar os próximos passos e a preparação na Escola de Discípulos? Obrigado(a)!');
+  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+});
+(function(){
+  var dataEl = document.getElementById('adoData');
+  if(dataEl){
+    var n = agoraSP();
+    var mm = String(n.getMonth()+1), dd = String(n.getDate());
+    dataEl.min = n.getFullYear() + '-' + (mm.length<2?'0':'') + mm + '-' + (dd.length<2?'0':'') + dd;
+  }
+})();
+document.getElementById('adoracaoForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var err = document.getElementById('adoracaoErr');
+  function falhar(msg, campo){
+    err.textContent = msg; err.classList.add('show');
+    err.scrollIntoView({behavior:'smooth', block:'center'});
+    if(campo) campo.focus();
+  }
+  var tipoEl = document.querySelector('input[name="adoracaoTipo"]:checked');
+  var nomeEl = document.getElementById('adoNome'), telEl = document.getElementById('adoTel');
+  var dataEl = document.getElementById('adoData');
+  var nome = nomeEl.value.trim(), tel = telEl.value.trim(), data = dataEl.value;
+  var obs = document.getElementById('adoObs').value.trim();
+  if(!tipoEl){ falhar('Escolha o tipo de adoração: louvor, dança, testemunho ou leitura.'); return; }
+  if(!nome){ falhar('Conte pra gente o seu nome.', nomeEl); return; }
+  if(!telValido(tel)){ falhar('Confira seu WhatsApp com DDD: exemplo (11) 90000-0000.', telEl); return; }
+  if(!data){ falhar('Escolha a quarta-feira desejada.', dataEl); return; }
+  var p = data.split('-');
+  var escolhida = new Date(+p[0], +p[1]-1, +p[2]);
+  if(escolhida.getDay() !== 3){ falhar('O Culto de Adoradores é na quarta-feira: escolha uma quarta no calendário.', dataEl); return; }
+  err.classList.remove('show');
+  var linhas = [
+    'Olá! Quero apresentar uma adoração na Quarta dos Adoradores da MRVCHURCH.',
+    'Tipo de adoração: ' + tipoEl.value,
+    'Nome: ' + nome,
+    'Meu WhatsApp: ' + tel,
+    'Quarta-feira desejada: ' + fmtData(data) + ', às 20h'
+  ];
+  if(obs) linhas.push('Observação: ' + obs);
+  linhas.push('Podem confirmar comigo por aqui se essa quarta está disponível? Obrigado(a)!');
+  window.open('https://wa.me/5511933621991?text=' + encodeURIComponent(linhas.join('\n')), '_blank');
+});
+
+/* ============ Dízimo e oferta: copiar chave Pix ============ */
+document.querySelectorAll('[data-copy-pix]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var chave = '24846555000194';
+    var ok = document.querySelector('[data-copy-ok]');
+    function feito(){
+      btn.textContent = 'Chave copiada ✓';
+      if(ok) ok.textContent = 'Chave Pix copiada. Cole no aplicativo do seu banco e confira o recebedor: MRVCHURCH.';
+      setTimeout(function(){ btn.textContent = 'Copiar chave Pix'; }, 3500);
+    }
+    function manual(){
+      var ta = document.createElement('textarea');
+      ta.value = chave; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); feito(); }
+      catch(e){ if(ok) ok.textContent = 'Copie a chave manualmente: 24.846.555/0001-94'; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(chave).then(feito, manual);
+    } else { manual(); }
+  });
+});
+
+/* ============ 21 Dias de Consagração ============ */
 var C21 = {
   relogioKey:'mrvchurch_21dias_relogio_v1',
   temasKey:'mrvchurch_21dias_temas_v1',
@@ -1663,7 +1980,7 @@ function programacaoDia(dia){
   if(dia.n===21) return {
     entrega:'20h, ao vivo, na entrega final', live:true, final:true,
     itens:[
-      {hora:'19h–20h', titulo:'Transmissão única ao vivo', detalhe:'Proposta para validação da Presidência.'},
+      {hora:'19h', titulo:'Início da live do Pastor Júnior', detalhe:'Transmissão ao vivo no YouTube.'},
       {hora:'20h', titulo:'Entrega final ao vivo', detalhe:'Encerramento dos 21 Dias de Consagração.'}
     ]};
   if(dia.dow===3) return {
@@ -1831,16 +2148,18 @@ function renderDiaCampanha(n){
   var d = C21.dias[n-1], p = programacaoDia(d), t = temas[n] || {};
   var hoje = diaCampanhaHoje();
   var status = document.getElementById('campaignStatus');
-  if(hoje.estado==='antes') status.innerHTML = 'Pela data de Brasília, faltam <b>'+hoje.faltam+' dia'+(hoje.faltam===1?'':'s')+'</b> para começar. Abaixo está o <b>Dia 1</b> para prévia; use o seletor para conferir qualquer dia.';
+  if(hoje.estado==='antes') status.innerHTML = '<b>A campanha começa em 1º de janeiro.</b> Faltam <b>'+hoje.faltam+' dia'+(hoje.faltam===1?'':'s')+'</b>. Você já pode escolher suas 3 horas e escrever seu Projeto de Vida 2027.';
   else if(hoje.estado==='durante') status.innerHTML = 'Pela data de Brasília, hoje é o <b>Dia '+hoje.dia+' de 21</b>.';
   else status.innerHTML = 'Pela data de Brasília, a campanha já terminou. Abaixo está o <b>Dia 21</b>, da entrega final. Culto de gratidão e testemunhos: <b>24 de janeiro, às 18h</b>.';
   daySelect.value = String(n);
   document.getElementById('dayNumber').textContent = n;
   document.getElementById('dayDate').textContent = n===1 ? '1º de janeiro' : n+' de janeiro';
   document.getElementById('dayWeekday').textContent = DIAS_SEMANA[d.dow] + (hoje.estado==='durante' && hoje.dia===n ? ' · hoje' : '');
-  document.getElementById('dayTheme').textContent = t.tema || 'Tema a ser cadastrado pela Presidência';
-  document.getElementById('dayReference').textContent = t.referencia || 'a cadastrar';
-  document.getElementById('dayPrayer').textContent = t.motivo || 'a cadastrar';
+  document.getElementById('dayTheme').textContent = t.tema || (hoje.estado==='antes' ? 'A campanha começa em 1º de janeiro' : 'Consagrar para Romper');
+  document.getElementById('dayReference').textContent = t.referencia || '';
+  document.getElementById('dayPrayer').textContent = t.motivo || '';
+  document.getElementById('dayRefRow').hidden = !t.referencia;
+  document.getElementById('dayPrayerRow').hidden = !t.motivo;
   document.getElementById('dayDelivery').textContent = p.entrega;
   document.getElementById('daySchedule').innerHTML = p.itens.map(function(it){
     return '<li><time>'+esc(it.hora)+'</time><span><b>'+esc(it.titulo)+'</b> — '+esc(it.detalhe)+'</span></li>';
@@ -1872,7 +2191,7 @@ document.getElementById('themesBulkApply').addEventListener('click', function(){
     aplicados++;
   });
   document.getElementById('themesStatus').textContent = aplicados
-    ? aplicados+' dia(s) preenchido(s) nos campos. Confira e toque em “Salvar os 21 temas nesta prévia”.'
+    ? aplicados+' dia(s) preenchido(s) nos campos. Confira e toque em “Salvar os 21 temas”.'
     : 'Cole uma linha por dia no formato indicado e tente de novo.';
 });
 document.getElementById('themesSave').addEventListener('click', function(){
@@ -1890,7 +2209,7 @@ document.getElementById('themesSave').addEventListener('click', function(){
   c21Save(C21.temasKey, temas);
   renderDiaCampanha(diaExibido);
   document.getElementById('themesStatus').textContent =
-    'Temas salvos nesta prévia, neste aparelho ('+preenchidos+' de 21 dias com algum campo preenchido). Para publicar aos participantes, a Presidência ainda precisa aprovar e ligar o cadastro ao sistema oficial.';
+    'Temas salvos neste aparelho ('+preenchidos+' de 21 dias com algum campo preenchido).';
 });
 renderDiaCampanha(diaExibido);
 
