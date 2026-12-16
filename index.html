@@ -1023,6 +1023,30 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
       <div id="months"></div>
     </section>
 
+    <section class="blk" id="agenda-anual-completa">
+      <div class="sec-head"><h2>Agenda anual completa · conferência</h2><div class="rule"></div></div>
+      <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Toda a programação de <b>janeiro a dezembro de 2027</b> em uma lista só, conferida contra a <b>Agenda Ministerial Anual 2027 (V6)</b> da MRVCHURCH. Toque em um evento na <b>Central de eventos</b> para abrir a página individual e compartilhável dele.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+        <button type="button" class="btn btn-gold" id="expandirMeses">Abrir todos os meses</button>
+        <button type="button" class="btn btn-outline" id="baixarAgendaAnual">Baixar a agenda anual completa</button>
+      </div>
+      <div class="note" style="margin-bottom:14px">
+        <strong>Cultos e encontros de Casais em 2027 — conferidos na agenda oficial:</strong><br />
+        1º · <b>27 de fevereiro, sábado, às 19h</b> — Culto de Casais, “Rompendo Ciclos no Casamento”.<br />
+        2º · <b>12 de junho, sábado, às 19h</b> — Jantar de Casais (mês de Casais, tema “Alianças fortalecidas”).<br />
+        <b>Terceiro Culto de Casais:</b> não consta um terceiro encontro de Casais na Agenda Ministerial Anual 2027 (V6). Nenhuma data foi criada sem autorização da Presidência.
+      </div>
+      <div class="note" style="margin-bottom:14px">
+        <strong>Relatório da conferência (site × Agenda V6):</strong><br />
+        <b>Duplicados:</b> nenhum evento duplicado. Santa Ceia com homenagem às mães (09/05) e aos pais (08/08) é um só culto; Cantata e Virada de dezembro de 2026 são distintas das de 2027; a entrega final de 21/01 é o Dia 21 da campanha, não um evento repetido.<br />
+        <b>Ausentes corrigidos no site:</b> título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); data oficial de fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); homenagens aos avós (25/07) e às crianças (17/10) no Culto da Família das 18h; “tema a definir” no Culto da Virada (31/12); início dos 21 Dias e integração de novos membros na Central de eventos. O terceiro Culto de Casais continua ausente porque não consta na Agenda V6.<br />
+        <b>Conflitantes:</b> nenhum conflito de data e horário entre eventos. Pontos para a Presidência confirmar: a Cantata (19/12), a gratidão (24/01) e a Páscoa (28/03) ocupam o horário do Culto da Família; as vigílias de sexta (18/06 e 10/12) antecedem Escola de Líderes e Santa Ceia; a Agenda V6 traz datas fixas mensais de Culto no Lar e o site trabalha só por solicitação em sábados livres; nos 21 Dias, a Agenda V6 indica entrega às 21h30 nas quartas e às 20h nos domingos, e o site indica entrega durante o culto presencial.<br />
+        <b>Dia 01 dos 21 Dias corrigido:</b> o Dia 01 (1º de janeiro, sexta-feira) mostra “Um novo começo” (Isaías 43:18-19), consagração das 8h às 20h e live às 20h, com nota de abertura própria e endereço compartilhável do dia. A entrega final e a apresentação do Projeto de Vida ficam somente no Dia 21 (21 de janeiro).
+      </div>
+      <div id="agendaAnualLista"></div>
+      <p style="color:var(--ink-soft);font-size:.9rem;line-height:1.6;margin:12px 0 0">Cultos semanais durante todo o ano: <b>quartas, 20h</b> (Adoradores) · <b>sábados, 9h</b> (Consagração) · <b>domingos, 18h</b> (Culto da Família, com Santa Ceia no segundo domingo). Batismos e integração de novos membros aguardam data a confirmar pela Presidência. O Culto no Lar é somente mediante solicitação, em sábados livres, após aprovação.</p>
+    </section>
+
     <section class="blk">
       <div class="sec-head"><h2>12 compromissos do ano</h2><div class="rule"></div></div>
       <div class="commit">
@@ -1583,6 +1607,9 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
         <h4 class="serif" style="font-size:1.3rem;margin:20px 0 0">Programação deste dia</h4>
         <ul class="timeline" id="daySchedule"></ul>
         <div id="dayLiveAction" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+        <div class="saved-box" id="firstDayNote" hidden>
+          <strong>1º de janeiro — Dia 01, abertura da campanha:</strong> tema <b>“Um novo começo”</b> (Isaías 43:18-19). Consagração das <b>8h às 20h</b> e <b>live de oração e palavra às 20h</b>, com a entrega do propósito. A entrega final e a apresentação do Projeto de Vida acontecem no <b>Dia 21, em 21 de janeiro</b>.
+        </div>
         <div class="saved-box" id="finalDayNote" hidden>
           <strong>21 de janeiro:</strong> live de oração e palavra às <b>20h</b>, com a <b>entrega final do propósito</b> e a apresentação do Projeto de Vida diante de Deus — encerramento dos 21 Dias de Rompimento.
         </div>
@@ -1906,7 +1933,8 @@ window.addEventListener('hashchange', function(){
 });
 (function(){
   var h = nomeView((location.hash||'').replace('#',''));
-  if(views.indexOf(h) >= 0 && h !== 'inicio') goTo(h, {semHistorico:true, semFoco:true});
+  if(/^21dias\/dia-\d{1,2}$/.test(h)) goTo('21dias', {semHistorico:true, semFoco:true});
+  else if(views.indexOf(h) >= 0 && h !== 'inicio') goTo(h, {semHistorico:true, semFoco:true});
 })();
 
 /* ============ Registro dos cadastros (planilha da igreja) ============ */
@@ -2081,7 +2109,6 @@ function candidatosCulto(){
       m.ev.forEach(function(e){
         var match = /^(\d{2})\/(\d{2})$/.exec(e[0]);
         if(!match) return;
-        if(!/Santa Ceia|gratidão|Páscoa|Cantata de Natal|Culto da Virada/i.test(e[1])) return;
         var horaMatch = /(\d{1,2})h(\d{2})?/.exec(e[1]);
         if(!horaMatch) return;
         var titulo = e[1].split('·')[0].trim();
@@ -2206,16 +2233,17 @@ verificarLive(); setInterval(verificarLive, 60000);
 /* ============ Agenda 2027 ============ */
 var MESES = [
  {n:'01', nome:'Janeiro', tema:'Rompendo para viver o novo', vers:'Isaías 43:19', min:'Intercessão', comp:'Consagrar', ev:[
-   ['10/01','Santa Ceia · Culto da Família, 18h'],
    ['01–21/01','21 Dias de Rompimento — “Consagrar para Romper”: consagração diária das 8h às 20h e entrega do propósito às 20h (live de oração e palavra, ou durante o culto nas quartas e domingos)'],
+   ['10/01','Santa Ceia · Culto da Família, 18h'],
    ['21/01','Live de oração e palavra às 20h · entrega final do propósito e apresentação do Projeto de Vida'],
    ['24/01','Culto de gratidão e testemunhos · 18h']]},
  {n:'02', nome:'Fevereiro', tema:'Rompendo com as distrações', vers:'1 Samuel 3:10', min:'Jovens', comp:'Restaurar', ev:[
    ['14/02','Santa Ceia · Culto da Família, 18h'],
    ['20/02','Uma Só Voz (jovens) · 19h'],
-   ['27/02','Culto de Casais · 19h'],
+   ['27/02','Culto de Casais — “Rompendo Ciclos no Casamento” · 19h'],
    ['Mês','Integração de novos membros · data a confirmar']]},
  {n:'03', nome:'Março', tema:'Mulheres que rompem', vers:'Provérbios 31:25', min:'Mulheres', comp:'Posicionar', ev:[
+   ['08/03','Dia Internacional da Mulher'],
    ['13/03','Mulher de Governo · 19h'],
    ['14/03','Santa Ceia · Culto da Família, 18h'],
    ['20/03','Escola de Líderes · 20h (presença obrigatória)'],
@@ -2226,6 +2254,7 @@ var MESES = [
    ['24/04','Impacto Evangelístico · 19h']]},
  {n:'05', nome:'Maio', tema:'Firmando as estacas da família', vers:'Josué 24:15', min:'Social e todos os ministérios', comp:'Fortalecer', ev:[
    ['09/05','Santa Ceia e homenagem às mães · Culto da Família, 18h'],
+   ['10/05','Data oficial de fundação da MRVChurch (sem culto de aniversário)'],
    ['15/05','Celebração dos 11 anos da MRVChurch · 19h'],
    ['Mês','Integração de novos membros · data a confirmar']]},
  {n:'06', nome:'Junho', tema:'Alianças fortalecidas', vers:'Eclesiastes 4:12', min:'Casais', comp:'Amar', ev:[
@@ -2236,13 +2265,14 @@ var MESES = [
  {n:'07', nome:'Julho', tema:'Homens que sustentam a casa', vers:'1 Coríntios 16:13', min:'Homens', comp:'Servir', ev:[
    ['11/07','Santa Ceia · Culto da Família, 18h'],
    ['Mês','Batismo · data a confirmar, com cadastro prévio e Escola de Discípulos'],
-   ['25/07','Homenagem aos avós'],
+   ['15/07','Dia do Homem'],
+   ['25/07','Homenagem aos avós no Culto da Família · 18h'],
    ['31/07','Encontro de Homens · 19h']]},
  {n:'08', nome:'Agosto', tema:'Uma casa de adoradores', vers:'João 4:23', min:'Louvor', comp:'Adorar', ev:[
    ['08/08','Santa Ceia e homenagem aos pais · Culto da Família, 18h'],
    ['14/08','Conferência de Adoração · 19h'],
    ['Mês','Integração de novos membros · data a confirmar']]},
- {n:'09', nome:'Setembro', tema:'Avançando em adoração', vers:'Salmos 149:3', min:'Brasas Vivas', comp:'Avançar', ev:[
+ {n:'09', nome:'Setembro', tema:'Avançando em adoração', vers:'Salmos 149:3', min:'Dança — Brasas Vivas', comp:'Avançar', ev:[
    ['11/09','Rompendo Limites · 19h'],
    ['12/09','Santa Ceia · Culto da Família, 18h'],
    ['18/09','Escola de Líderes · 20h (presença obrigatória)']]},
@@ -2250,18 +2280,19 @@ var MESES = [
    ['09/10','Conferência Kids · 19h'],
    ['10/10','Santa Ceia · Culto da Família, 18h'],
    ['Mês','Batismo · data a confirmar, com cadastro prévio e Escola de Discípulos'],
-   ['17/10','Homenagem às crianças']]},
+   ['12/10','Dia das Crianças'],
+   ['17/10','Homenagem às crianças no Culto da Família · 18h']]},
  {n:'11', nome:'Novembro', tema:'Chamados para multiplicar', vers:'2 Timóteo 2:2', min:'Liderança e Mídia', comp:'Multiplicar', ev:[
    ['14/11','Santa Ceia · Culto da Família, 18h'],
    ['27/11','Conferência de Líderes · 19h, com capacitação de mídia'],
    ['Mês','Integração de novos membros · data a confirmar']]},
- {n:'12', nome:'Dezembro', tema:'Celebrando os frutos', vers:'Lucas 2:11', min:'Louvor, Brasas Vivas, Infantil e Mídia', comp:'Agradecer', ev:[
+ {n:'12', nome:'Dezembro', tema:'Celebrando os frutos', vers:'Lucas 2:11', min:'Louvor, Dança, Infantil e Mídia', comp:'Agradecer', ev:[
    ['10/12','Vigília · 22h–0h'],
    ['12/12','Santa Ceia · Culto da Família, 18h'],
    ['Mês','Batismo · data a confirmar, com cadastro prévio e Escola de Discípulos'],
    ['18/12','Escola de Líderes · 20h (presença obrigatória)'],
    ['19/12','Cantata de Natal · 18h'],
-   ['31/12','Culto da Virada · 22h']]}
+   ['31/12','Culto da Virada · 22h (tema a definir)']]}
 ];
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 (function(){
@@ -2278,6 +2309,52 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
       + '</ul></div></details>';
   });
   document.getElementById('months').innerHTML = html;
+  var anual = document.getElementById('agendaAnualLista');
+  if(anual){
+    anual.innerHTML = MESES.map(function(m){
+      return '<h3 class="serif" style="font-size:1.25rem;margin:20px 0 6px">' + esc(m.nome) + ' — ' + esc(m.tema) + '</h3>'
+        + '<p style="color:var(--ink-soft);margin:0 0 8px">' + esc(m.vers) + ' · Ministério do mês: ' + esc(m.min) + ' · Compromisso: ' + esc(m.comp) + '</p><ul style="margin:0;padding-left:20px;line-height:1.75">'
+        + m.ev.map(function(e){ return '<li><b>' + esc(e[0]) + '</b> — ' + esc(e[1]) + '</li>'; }).join('')
+        + '</ul>';
+    }).join('');
+  }
+  var btnExpandir = document.getElementById('expandirMeses');
+  if(btnExpandir) btnExpandir.addEventListener('click', function(){
+    var meses = document.querySelectorAll('#months details.month');
+    var algumFechado = false;
+    meses.forEach(function(d){ if(!d.open) algumFechado = true; });
+    meses.forEach(function(d){ d.open = algumFechado; });
+    btnExpandir.textContent = algumFechado ? 'Fechar todos os meses' : 'Abrir todos os meses';
+    if(algumFechado) document.getElementById('months').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  var btnBaixar = document.getElementById('baixarAgendaAnual');
+  if(btnBaixar) btnBaixar.addEventListener('click', function(){
+    var linhas = ['MRVCHURCH — AGENDA ANUAL COMPLETA 2027','Ano do Rompimento · Isaías 54:2',
+      'Conferida contra a Agenda Ministerial Anual 2027 (V6)','',
+      'Cultos semanais: quartas 20h (Adoradores) · sábados 9h (Consagração) · domingos 18h (Culto da Família; Santa Ceia no segundo domingo)',''];
+    MESES.forEach(function(m){
+      linhas.push(m.nome.toUpperCase() + ' — ' + m.tema + ' (' + m.vers + ')');
+      linhas.push('Ministério do mês: ' + m.min + ' · Compromisso: ' + m.comp);
+      m.ev.forEach(function(e){ linhas.push('  ' + e[0] + ' — ' + e[1]); });
+      linhas.push('');
+    });
+    linhas.push('CASAIS EM 2027');
+    linhas.push('  27/02, 19h — Culto de Casais, “Rompendo Ciclos no Casamento”');
+    linhas.push('  12/06, 19h — Jantar de Casais');
+    linhas.push('  Terceiro Culto de Casais: não consta na Agenda Ministerial Anual 2027 (V6).');
+    linhas.push('');
+    linhas.push('RELATÓRIO DA CONFERÊNCIA (site x Agenda V6)');
+    linhas.push('Duplicados: nenhum evento duplicado. Santa Ceia com homenagem às mães (09/05) e aos pais (08/08) é um só culto; Cantata e Virada de 2026 são distintas das de 2027; a entrega final de 21/01 é o Dia 21 da campanha.');
+    linhas.push('Ausentes corrigidos: título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); avós (25/07) e crianças (17/10) às 18h; tema a definir na Virada (31/12); início dos 21 Dias e integração na Central de eventos. Terceiro Culto de Casais: não consta na Agenda V6.');
+    linhas.push('Conflitantes: nenhum conflito de data/horário. Confirmar: Cantata (19/12), gratidão (24/01) e Páscoa (28/03) no horário do Culto da Família; vigílias de sexta (18/06 e 10/12); Culto no Lar com datas fixas na Agenda V6 x solicitação no site; entrega dos 21 Dias às 21h30 (quartas) e 20h (domingos) na Agenda V6 x durante o culto no site.');
+    linhas.push('Dia 01 corrigido: 1º de janeiro, “Um novo começo” (Isaías 43:18-19), consagração 8h–20h e live às 20h; entrega final e Projeto de Vida somente no Dia 21 (21/01).');
+    var blob = new Blob([linhas.join('\n')], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'agenda-anual-completa-mrvchurch-2027.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
 })();
 tick();
 
@@ -2371,16 +2448,20 @@ renderSemana();
    página própria compartilhável (#evento/…), confirmação de presença e
    compartilhamento pelo WhatsApp e arquivo de calendário (.ics).
    Eventos encerrados saem dos destaques e vão para o histórico. */
-var EV_CATEGORIAS = ['Todos','Cultos','Conferências','Juventude','Mulheres','Batismos','Santa Ceia','Consagrações'];
+var EV_CATEGORIAS = ['Todos','Cultos','Casais','Mulheres','Homens','Juventude','Infantil','Louvor e Dança','Conferências','Batismos','Santa Ceia','Consagrações'];
 function evSlug(t){ return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
 function evCategoria(titulo){
   var t = titulo.toLowerCase();
   if(/santa ceia/.test(t)) return 'Santa Ceia';
   if(/batismo/.test(t)) return 'Batismos';
+  if(/casais/.test(t)) return 'Casais';
   if(/mulher/.test(t)) return 'Mulheres';
-  if(/jovens|uma só voz|rompendo limites/.test(t)) return 'Juventude';
-  if(/conferência|escola de líderes|impacto/.test(t)) return 'Conferências';
-  if(/21 dias|vigília|consagração/.test(t)) return 'Consagrações';
+  if(/homens|dia do homem/.test(t)) return 'Homens';
+  if(/kids|crianças/.test(t)) return 'Infantil';
+  if(/jovens|uma só voz/.test(t)) return 'Juventude';
+  if(/adoração|rompendo limites|cantata/.test(t)) return 'Louvor e Dança';
+  if(/conferência|escola de líderes|impacto|integração/.test(t)) return 'Conferências';
+  if(/21 dias|vigília|consagração|live de oração/.test(t)) return 'Consagrações';
   return 'Cultos';
 }
 function evFoto(titulo){
@@ -2404,14 +2485,16 @@ function listarEventos(){
       var titulo = e[1].split('·')[0].trim();
       if(!match){
         if(/batismo/i.test(e[1])) lista.push({titulo:'Batismo nas águas', desc:e[1] + '. Faça seu cadastro na área Minha Igreja e caminhe com a equipe na Escola de Discípulos.', tag:m.nome + ' de 2027 · data a confirmar', data:null, horaTxt:'a confirmar'});
+        else if(/integração/i.test(e[1])) lista.push({titulo:'Integração de novos membros', desc:'Encontros antes do culto, em fevereiro, maio, agosto e novembro. Datas a confirmar. Apresentação da história, visão, ministérios e oportunidades de servir.', tag:m.nome + ' de 2027 · data a confirmar', data:null, horaTxt:'a confirmar'});
+        else if(/21 dias/i.test(e[1])) lista.push({titulo:'21 Dias de Rompimento — Consagrar para Romper', desc:e[1] + '. Dia 01 (1º de janeiro, sexta-feira): “Um novo começo” (Isaías 43:18-19), com live de oração e palavra às 20h. Dia 21 (21 de janeiro): entrega final e apresentação do Projeto de Vida.', tag:'1º a 21 de janeiro de 2027', data:new Date(2027,0,1,8,0), horaTxt:'8h'});
         return;
       }
       var horaMatch = /(\d{1,2})h(\d{2})?/.exec(e[1]);
-      var data = new Date(2027, mi, parseInt(match[1],10), horaMatch?parseInt(horaMatch[1],10):19, horaMatch?parseInt(horaMatch[2]||'0',10):0);
+      var data = new Date(2027, mi, parseInt(match[1],10), horaMatch?parseInt(horaMatch[1],10):12, horaMatch?parseInt(horaMatch[2]||'0',10):0);
       var foto = evFoto(titulo);
       lista.push({titulo:titulo, desc:e[1] + ' · Tema de ' + m.nome.toLowerCase() + ': ' + m.tema + ' (' + m.vers + ').',
-        tag:m.nome + ' de 2027', img:foto.img, alt:foto.alt, data:data,
-        horaTxt:horaMatch ? horaMatch[1]+'h'+(horaMatch[2]||'') : 'horário a confirmar'});
+        tag:m.nome + ' de 2027', img:foto.img, alt:foto.alt, data:data, semHora:!horaMatch, comemorativo:!horaMatch,
+        horaTxt:horaMatch ? horaMatch[1]+'h'+(horaMatch[2]||'') : ''});
     });
   });
   lista.forEach(function(e){
@@ -2423,11 +2506,12 @@ function listarEventos(){
 }
 var EV_TODOS = listarEventos();
 var evFiltroAtual = 'Todos';
+var evMostrarTodos = false;
 var MESES_NOME_EV = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var DIAS_NOME_EV = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 function evQuando(e){
   if(!e.data) return e.tag;
-  return DIAS_NOME_EV[e.data.getDay()] + ', ' + e.data.getDate() + ' de ' + MESES_NOME_EV[e.data.getMonth()] + ' de ' + e.data.getFullYear() + ' · ' + e.horaTxt;
+  return DIAS_NOME_EV[e.data.getDay()] + ', ' + e.data.getDate() + ' de ' + MESES_NOME_EV[e.data.getMonth()] + ' de ' + e.data.getFullYear() + (e.semHora ? '' : ' · ' + e.horaTxt);
 }
 function evPassou(e, agora){ return e.data && (e.data.getTime() + 3*3600000 <= agora.getTime()); }
 function evCardCarrossel(e){
@@ -2441,7 +2525,7 @@ function evItemLista(e){
   var d = e.data;
   return '<button type="button" class="ev-item" data-evento="'+e.slug+'">'
     + (e.img ? '<img class="ev-thumb" src="'+e.img+'" alt="" loading="lazy" />' : '<span class="week-date"><b>'+(d?d.getDate():'—')+'</b><span>'+(d?MESES_NOME_EV[d.getMonth()].slice(0,3):'a conf.')+'</span></span>')
-    + '<span><h3>'+esc(e.titulo)+'</h3><p>'+esc(evQuando(e))+'<br />'+esc(e.categoria)+' · '+esc(IGREJA.enderecoCurto)+'</p></span>'
+    + '<span><h3>'+esc(e.titulo)+'</h3><p>'+esc(evQuando(e))+'<br />'+esc(e.categoria)+(e.comemorativo?' · data comemorativa, sem programação presencial indicada':' · '+esc(IGREJA.enderecoCurto))+'</p></span>'
     + '<span class="go" aria-hidden="true">→</span></button>';
 }
 function renderEventos(){
@@ -2474,8 +2558,11 @@ function renderEventos(){
   var lista = document.getElementById('evLista');
   if(lista){
     var filtrados = futuros.filter(function(e){ return evFiltroAtual==='Todos' || e.categoria===evFiltroAtual; });
-    lista.innerHTML = filtrados.length ? filtrados.slice(0,14).map(evItemLista).join('')
+    lista.innerHTML = filtrados.length ? (evMostrarTodos ? filtrados : filtrados.slice(0,14)).map(evItemLista).join('')
+      + (filtrados.length > 14 ? '<button type="button" class="btn btn-outline" id="evMostrarTodosBtn" style="width:100%;margin-top:6px">' + (evMostrarTodos ? 'Mostrar só os próximos eventos' : 'Ver todos os eventos do ano (' + filtrados.length + ')') + '</button>' : '')
       : '<div class="note">Nenhum evento confirmado nesta categoria por enquanto. Veja a agenda completa, mês a mês.</div>';
+    var btnTodos = document.getElementById('evMostrarTodosBtn');
+    if(btnTodos) btnTodos.addEventListener('click', function(){ evMostrarTodos = !evMostrarTodos; renderEventos(); });
   }
   var hist = document.getElementById('evHistorico');
   if(hist) hist.innerHTML = passados.length ? passados.slice(0,12).map(evItemLista).join('')
@@ -2497,6 +2584,7 @@ renderEventos();
 /* Página individual do evento */
 var evAberto = null, evTimer = null;
 function evContagemTexto(e){
+  if(e.comemorativo) return 'Data comemorativa da agenda oficial, sem culto ou horário indicados para este dia.';
   if(!e.data) return 'Data a confirmar pela Presidência — confirme seu interesse e avisamos você.';
   var diff = e.data - agoraSP();
   if(diff <= 0) return 'Acontecendo agora ou já realizado.';
@@ -2515,14 +2603,17 @@ function abrirEvento(slug, semHistorico){
   document.getElementById('evImg').alt = e.alt;
   document.getElementById('evTag').textContent = e.categoria + ' · ' + e.tag;
   document.getElementById('evDialogTitulo').textContent = e.titulo;
-  document.getElementById('evQuando').textContent = evQuando(e) + ' · ' + IGREJA.endereco;
+  document.getElementById('evQuando').textContent = evQuando(e) + (e.comemorativo ? ' · data comemorativa' : ' · ' + IGREJA.endereco);
   document.getElementById('evDesc').textContent = e.desc;
   document.getElementById('evContagem').textContent = evContagemTexto(e);
   document.getElementById('evConfirmar').href = 'https://wa.me/' + IGREJA.whatsapp + '?text=' +
     encodeURIComponent('Olá! Confirmo minha presença no evento "' + e.titulo + '" (' + evQuando(e) + ') na MRVCHURCH. Meu nome é: ');
   document.getElementById('evCompartilhar').href = 'https://wa.me/?text=' +
-    encodeURIComponent(e.titulo + ' — ' + evQuando(e) + ', na MRVCHURCH (' + IGREJA.endereco + '). Veja os detalhes e confirme presença: https://mrvchurch.com.br/#evento/' + e.slug);
-  document.getElementById('evCalendario').hidden = !e.data;
+    encodeURIComponent(e.comemorativo
+      ? e.titulo + ' — ' + evQuando(e) + '. Data comemorativa da agenda oficial da MRVCHURCH, sem programação presencial indicada. Veja a agenda: https://mrvchurch.com.br/#evento/' + e.slug
+      : e.titulo + ' — ' + evQuando(e) + ', na MRVCHURCH (' + IGREJA.endereco + '). Veja os detalhes e confirme presença: https://mrvchurch.com.br/#evento/' + e.slug);
+  document.getElementById('evCalendario').hidden = !e.data || !!e.comemorativo;
+  document.getElementById('evConfirmar').hidden = !!e.comemorativo;
   if(!dlg.open) dlg.showModal();
   document.getElementById('evDialogTitulo').focus({preventScroll:true});
   if(!semHistorico){ try{ history.pushState(null,'','#evento/'+e.slug); }catch(err){} }
@@ -3807,6 +3898,7 @@ document.getElementById('daysCards').innerHTML = [0,1,2].map(function(sem){
 }).join('');
 var diaExibido = diaCampanhaHoje().dia;
 function renderDiaCampanha(n){
+  n = Math.min(21, Math.max(1, parseInt(n,10) || 1));
   diaExibido = n;
   var d = C21.dias[n-1], p = programacaoDia(d), t = temas[n] || {};
   var hoje = diaCampanhaHoje();
@@ -3843,13 +3935,16 @@ function renderDiaCampanha(n){
     b.addEventListener('click', function(){ goTo(b.getAttribute('data-goto')); });
   });
   document.getElementById('finalDayNote').hidden = !p.final;
+  var notaDia1 = document.getElementById('firstDayNote');
+  if(notaDia1) notaDia1.hidden = n !== 1;
+  if((location.hash||'').indexOf('#21dias')===0){ try{ history.replaceState(null,'','#21dias/dia-'+n); }catch(e){} }
   var share = document.getElementById('c21ShareWhats');
   if(share) share.href = 'https://wa.me/?text=' + encodeURIComponent(
     '21 Dias de Rompimento — MRVCHURCH\nDia ' + n + ' (' + d.n + ' de janeiro): ' + t.tema
     + '\nBase bíblica: ' + t.referencia
     + '\nPropósito: ' + t.proposito
     + '\nConsagração das 8h às 20h · Entrega: ' + p.entrega + ' (horário de Brasília)'
-    + '\nParticipe: https://mrvchurch.com.br/#21dias');
+    + '\nParticipe: https://mrvchurch.com.br/#21dias/dia-' + n);
   document.querySelectorAll('[data-campaign-day]').forEach(function(b){
     b.setAttribute('aria-pressed', parseInt(b.getAttribute('data-campaign-day'),10)===n ? 'true' : 'false');
   });
@@ -3921,7 +4016,18 @@ document.getElementById('c21Ics').addEventListener('click', function(){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
 });
-renderDiaCampanha(diaExibido);
+(function(){
+  function diaDoEndereco(){
+    var m = /^#21dias\/dia-(\d{1,2})$/.exec(location.hash || '');
+    return m ? parseInt(m[1],10) : null;
+  }
+  var diaEndereco = diaDoEndereco();
+  renderDiaCampanha(diaEndereco || diaExibido);
+  window.addEventListener('hashchange', function(){
+    var d = diaDoEndereco();
+    if(d){ goTo('21dias', {semHistorico:true, semFoco:true}); renderDiaCampanha(d); }
+  });
+})();
 
 /* --- Projeto de Vida 2027 --- */
 var AREAS_PROJETO = [
@@ -4133,7 +4239,7 @@ var MENSAGENS = [
   if(box){
     var hoje = (typeof diaCampanhaHoje === 'function') ? diaCampanhaHoje() : null;
     var agora = agoraSP();
-    if(hoje && hoje.dentro && temas[hoje.dia]){
+    if(hoje && hoje.estado==='durante' && temas[hoje.dia]){
       var t = temas[hoje.dia];
       box.innerHTML = '<div class="verse" style="text-align:left"><span>Dia ' + hoje.dia + ' dos 21 Dias de Rompimento</span>'
         + '<p style="margin-top:10px">“' + esc(t.tema) + '”</p>'
