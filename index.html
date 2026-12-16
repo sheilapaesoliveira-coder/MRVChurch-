@@ -729,7 +729,7 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
 }
 
 
-/* ---------- Refinamento: Hoje, vitrine, servidor ---------- */
+/* ---------- Refinamento: Hoje, vitrine ---------- */
 .hoje-grid{display:grid;gap:14px}
 @media(min-width:720px){.hoje-grid{grid-template-columns:1.15fr .85fr}}
 .hoje-palavra{background:linear-gradient(160deg,#103154,#081f36);border:1.5px solid var(--gold);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
@@ -746,15 +746,6 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
 .ev-inscricao p{font-size:.9rem;margin:0 0 12px}
 .ev-inscricao .reg-fields{margin:0}
 .ev-inscricao .reg-fields input{border-color:var(--line)}
-.servidor-grid{display:grid;gap:14px}
-@media(min-width:720px){.servidor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.servidor-card{background:linear-gradient(160deg,#103154,#0a233c);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.servidor-card.recomendado{border:1.5px solid var(--gold-bright)}
-.servidor-card h3{margin:6px 0 8px;font-size:1.25rem}
-.servidor-card p,.servidor-card li{color:var(--ink-soft);line-height:1.6;font-size:.94rem}
-.servidor-card ul{margin:10px 0 0;padding-left:20px}
-.acomp-lista{margin:0;padding-left:20px;line-height:1.75;color:var(--ink-soft)}
-.acomp-lista b{color:var(--ink)}
 
 /* ---------- Missão 04 · simplificação ---------- */
 .mais-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:0 0 auto;background:none;border:1px solid rgba(217,174,63,.55);color:#d8cda6;border-radius:999px;cursor:pointer;padding:0}
@@ -1271,7 +1262,7 @@ body.cadastro-unico-preenchido [data-identidade-secundaria]{display:none!importa
         <div class="grid c3" id="minGrid2"></div>
       </section>
       <section class="blk">
-        <div class="note"><strong>Áreas internas:</strong> escalas salvas, contatos da liderança e materiais internos são restritos à liderança de cada ministério. Nesta versão pública do app, cada pessoa monta e guarda as escalas <strong>somente no próprio aparelho</strong> e compartilha com o grupo do seu ministério. Sincronizar entre aparelhos exige servidor (Firebase Spark gratuito recomendado), aguardando autorização da Presidência; nada foi contratado.</div>
+        <div class="note"><strong>Áreas internas:</strong> escalas salvas, contatos da liderança e materiais internos são restritos à liderança de cada ministério. Nesta versão pública do app, cada pessoa monta e guarda as escalas <strong>somente no próprio aparelho</strong> e compartilha com o grupo do seu ministério.</div>
       </section>
     </div>
 
@@ -1320,7 +1311,6 @@ body.cadastro-unico-preenchido [data-identidade-secundaria]{display:none!importa
           <strong>Como funciona a escala:</strong> monte a escala aqui, toque em <strong>Salvar escala</strong> e depois em <strong>Compartilhar</strong>.
           A escala fica <strong>salva somente neste aparelho</strong> — ela não é sincronizada com outros celulares nem vai sozinha para a igreja.
           Para valer, <strong>envie ao grupo do ministério no WhatsApp</strong> usando o botão de compartilhar de cada escala.
-          <strong>Sincronizar as escalas entre aparelhos exige um servidor</strong> (recomendado: <strong>Firebase Spark, gratuito</strong>), aguardando autorização da Presidência — <strong>nada foi contratado</strong> e nenhuma sincronização é simulada aqui.
         </div>
         <div class="note" id="louvorConfirmNote" hidden style="margin-top:12px">
           <strong>Louvor — confirmação de escala:</strong> cada pessoa encontra seu nome na escala salva abaixo e toca em <strong>“Confirmo”</strong> ou <strong>“Preciso trocar”</strong>. O líder vê, na mesma escala, quem confirmou, quem pediu troca e quem falta responder. As respostas ficam <strong>salvas neste aparelho</strong> — compartilhe a escala atualizada no grupo para a equipe acompanhar.
@@ -1864,7 +1854,7 @@ body.cadastro-unico-preenchido [data-identidade-secundaria]{display:none!importa
       <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">As áreas internas são <b>restritas à liderança</b> da igreja: escalas, candidaturas e acompanhamento ficam com a Presidência e com os líderes de cada ministério. <b>Dados pessoais e cadastros não ficam expostos</b> nesta parte pública do site.</p>
       <button type="button" class="list-link" data-goto="ministerios" style="width:100%;font:inherit;text-align:left;cursor:pointer;color:var(--ink)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
-        <div><b>Escalas dos ministérios</b><span>Montar e salvar neste aparelho; sincronizar exige servidor (Firebase Spark gratuito), aguardando autorização da Presidência</span></div><span class="go">Abrir →</span>
+        <div><b>Escalas dos ministérios</b><span>Montar e salvar neste aparelho</span></div><span class="go">Abrir →</span>
       </button>
       <a class="list-link" id="maisTallyLink" href="https://tally.so/r/Nqo92B" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9.5-9.5M17 5l3 3M14 8l2.5 2.5"/></svg>
@@ -1877,55 +1867,6 @@ body.cadastro-unico-preenchido [data-identidade-secundaria]{display:none!importa
     </section>
 
 
-    <section class="blk" id="servidor-presidencia">
-      <div class="sec-head"><h2>Servidor e painel da Presidência</h2><div class="rule"></div></div>
-      <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Proposta para a próxima etapa — <b>nada foi contratado e nenhum custo foi gerado</b>. Hoje os cadastros já gravam na planilha interna da igreja e abrem no WhatsApp da Pastora Sheila. Login de membros, escalas centralizadas e painel da Presidência só entram com um servidor, após decisão e autorização da Presidência. Por isso <b>não há tela de login simulada</b> neste site.</p>
-      <div class="servidor-grid">
-        <article class="servidor-card recomendado">
-          <span class="tag">Gratuita · US$ 0/mês</span>
-          <h3>Firebase Spark</h3>
-          <p>Plano gratuito do Google: autenticação, banco de dados e regras de acesso por perfil.</p>
-          <ul>
-            <li><b>Custo:</b> US$ 0 por mês, dentro das cotas gratuitas.</li>
-            <li><b>Segurança:</b> login individual e regras no servidor — Presidência vê tudo; cada líder, só o seu ministério; membro, só o seu cadastro.</li>
-            <li><b>Limitações:</b> cotas mensais de leitura, escrita e armazenamento; sem funções de servidor avançadas.</li>
-            <li><b>Crescimento:</b> se passar das cotas, migra para o Blaze sem trocar de sistema — só com autorização.</li>
-          </ul>
-        </article>
-        <article class="servidor-card">
-          <span class="tag">Econômica · cerca de US$ 0–5/mês</span>
-          <h3>Firebase Blaze</h3>
-          <p>O mesmo Firebase, pagando só pelo uso acima das cotas gratuitas.</p>
-          <ul>
-            <li><b>Custo:</b> estimado em US$ 0–5 por mês no tamanho atual da igreja; exige cartão cadastrado, mesmo sem cobrança.</li>
-            <li><b>Segurança:</b> as mesmas regras por perfil do Spark, com funções de servidor para automações e relatórios.</li>
-            <li><b>Limitações:</b> custo varia com o uso; pede teto de alerta configurado para nunca surpreender.</li>
-            <li><b>Crescimento:</b> escala com a igreja sem migração; é o caminho natural depois do Spark.</li>
-          </ul>
-        </article>
-        <article class="servidor-card">
-          <span class="tag">Profissional · US$ 25/mês</span>
-          <h3>Supabase Pro</h3>
-          <p>Banco relacional profissional, com painel próprio e backups automáticos.</p>
-          <ul>
-            <li><b>Custo:</b> US$ 25 por mês, fixo, em dólar.</li>
-            <li><b>Segurança:</b> autenticação, permissões por linha do banco e backups diários incluídos.</li>
-            <li><b>Limitações:</b> custo fixo mesmo com pouco uso; relatórios e consultas pedem mais conhecimento técnico.</li>
-            <li><b>Crescimento:</b> folga grande para muitos membros, escalas e indicadores; indicado se a igreja crescer muito.</li>
-          </ul>
-        </article>
-      </div>
-      <p style="color:var(--ink-soft);line-height:1.65;margin:14px 0 0">Enquanto a Presidência não decide, <b>nada é contratado</b>: os cadastros seguem gravando na <b>planilha da igreja</b> pelo registro atual e abrindo no <b>WhatsApp da Pastora Sheila</b>. Painel da Presidência, login de liderança e escalas sincronizadas só entram com o servidor escolhido — sem tela simulada.</p>
-      <div class="note" style="margin-top:14px"><strong>Como a equipe acompanha hoje:</strong>
-        <ul class="acomp-lista">
-          <li><b>Fluxo único de solicitações:</b> toda solicitação entra no mesmo registro com <b>categoria, responsável, data, situação e a chave da pessoa (WhatsApp)</b> — situação inicial “Recebida” (Culto no Lar já entra <b>“Em análise”</b>, pendente de aprovação) — e a equipe acompanha o andamento (em análise, aprovada, recusada, em andamento, concluída) nesse mesmo lugar. O WhatsApp complementa a conversa; não substitui o registro.</li>
-          <li><b>Planilha interna da MRVCHURCH</b> (acesso restrito à Presidência e à equipe autorizada): cadastro de membro/visitante, primeira visita, integração/acolhimento, servir, batismo, Quarta dos Adoradores, solicitação de Culto no Lar (como <b>pendente</b>, para aprovar ou recusar), pedido de visita, registro de contato do <b>pedido de oração</b> e do <b>acompanhamento pastoral</b> (sem o conteúdo, que fica só no WhatsApp) e <b>inscrição em evento</b> com nome e WhatsApp preenchidos.</li>
-          <li><b>WhatsApp da Pastora Sheila:</b> toda solicitação abre a conversa com a mensagem pronta para a pessoa enviar; o <b>conteúdo do pedido de oração</b> fica só nessa conversa — na planilha entra apenas o registro de contato, sem o conteúdo.</li>
-          <li><b>Candidatura à liderança:</b> formulário externo (Tally), avaliado pela Presidência.</li>
-          <li><b>Ainda depende de servidor:</b> um único registro atualizado por pessoa (hoje cada solicitação é uma linha, reconhecida pela chave do WhatsApp), situação sincronizada entre aparelhos, login e painel da Presidência, escalas centralizadas, agenda editável pela Presidência sem programação, bloqueio do Culto no Lar entre aparelhos diferentes e lembretes automáticos. Escalas hoje ficam no aparelho e no grupo do ministério; confirmação de presença sem nome/WhatsApp não entra no registro. É isso que o servidor gratuito (Firebase Spark, US$ 0) resolveria primeiro.</li>
-        </ul>
-      </div>
-    </section>
 
     <section class="blk" id="privacidade">
       <div class="sec-head"><h2>Privacidade e seus dados</h2><div class="rule"></div></div>
@@ -2147,7 +2088,7 @@ function registrarCadastro(dados){
         situacao: dados.situacao || '',
         /* chave única da pessoa (WhatsApp) e origem: a mesma pessoa é
            reconhecida entre solicitações no registro; transformar isso
-           em um único registro atualizado por pessoa exige o servidor. */
+           em um único registro atualizado por pessoa. */
         pessoa_chave: digitosWhats(dados.whatsapp || ''),
         origem: 'site-mrvchurch',
         data: new Date().toISOString(),
@@ -3570,7 +3511,7 @@ function compartilharImagem(m, e, btn){
     }
   }, 'image/png');
 }
-/* Exportação da escala em PDF (arquivo gerado no aparelho, sem servidor) */
+/* Exportação da escala em PDF (arquivo gerado no aparelho) */
 function exportarPdfEscala(m, e, btn){
   var cv = desenharEscalaCanvas(m, e);
   var jpeg = cv.toDataURL('image/jpeg', 0.92);
