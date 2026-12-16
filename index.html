@@ -727,6 +727,33 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
   form.cad{padding:20px 16px}
 }
 
+
+/* ---------- Refinamento: Hoje, vitrine, servidor ---------- */
+.hoje-grid{display:grid;gap:14px}
+@media(min-width:720px){.hoje-grid{grid-template-columns:1.15fr .85fr}}
+.hoje-palavra{background:linear-gradient(160deg,#103154,#081f36);border:1.5px solid var(--gold);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.hoje-palavra .k{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright)}
+.hoje-palavra h3{font-size:clamp(1.5rem,4vw,2rem);margin:8px 0 6px;color:var(--ink);line-height:1.15}
+.hoje-palavra p{color:var(--ink-soft);line-height:1.65;margin:0 0 10px}
+.hoje-palavra .ref{font-weight:800;color:var(--gold-bright);letter-spacing:.06em}
+.hoje-lista{display:grid;gap:10px}
+.ev-destaque{outline:2px solid var(--gold-bright);outline-offset:-2px}
+.ev-badge{display:inline-block;background:var(--gold-bright);color:#231a02;font-weight:800;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:5px 11px;margin-bottom:8px}
+.ev-conta{display:block;margin-top:8px;font-weight:800;color:var(--gold-bright);font-size:.9rem}
+.ev-inscricao{margin-top:16px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px}
+.ev-inscricao h3{margin:0 0 6px;font-size:1.1rem}
+.ev-inscricao p{font-size:.9rem;margin:0 0 12px}
+.ev-inscricao .reg-fields{margin:0}
+.ev-inscricao .reg-fields input{border-color:var(--line)}
+.servidor-grid{display:grid;gap:14px}
+@media(min-width:720px){.servidor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.servidor-card{background:linear-gradient(160deg,#103154,#0a233c);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.servidor-card.recomendado{border:1.5px solid var(--gold-bright)}
+.servidor-card h3{margin:6px 0 8px;font-size:1.25rem}
+.servidor-card p,.servidor-card li{color:var(--ink-soft);line-height:1.6;font-size:.94rem}
+.servidor-card ul{margin:10px 0 0;padding-left:20px}
+.acomp-lista{margin:0;padding-left:20px;line-height:1.75;color:var(--ink-soft)}
+.acomp-lista b{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -809,6 +836,11 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
 
 
 
+    <section class="blk" id="hoje-na-mrvchurch">
+      <div class="sec-head"><h2>Hoje na MRVCHURCH</h2><div class="rule"></div></div>
+      <div id="hojeBox" aria-live="polite"></div>
+    </section>
+
     <section class="blk" id="proximos-eventos">
       <div class="sec-head"><h2>Próximos eventos</h2><div class="rule"></div></div>
       <div class="carrossel-wrap">
@@ -818,7 +850,7 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
           <button type="button" class="car-btn" id="carProximo" aria-label="Ver próximos eventos">›</button>
         </div>
       </div>
-      <p style="color:var(--ink-soft);font-size:.92rem;line-height:1.6;margin:6px 0 0">Toque em um evento para ver detalhes, confirmar presença, compartilhar e colocar no seu calendário.</p>
+      <p style="color:var(--ink-soft);font-size:.92rem;line-height:1.6;margin:6px 0 0">O primeiro cartão é o <b>destaque automático</b>: o próximo evento confirmado, com contagem regressiva. Toque em um evento para ver detalhes, <b>inscrever-se</b>, compartilhar o criativo e colocar no seu calendário.</p>
     </section>
 
     <section class="campaign-banner" aria-labelledby="campaignBannerTitle">
@@ -1034,12 +1066,12 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
         <strong>Cultos e encontros de Casais em 2027 — conferidos na agenda oficial:</strong><br />
         1º · <b>27 de fevereiro, sábado, às 19h</b> — Culto de Casais, “Rompendo Ciclos no Casamento”.<br />
         2º · <b>12 de junho, sábado, às 19h</b> — Jantar de Casais (mês de Casais, tema “Alianças fortalecidas”).<br />
-        <b>Terceiro Culto de Casais:</b> não consta um terceiro encontro de Casais na Agenda Ministerial Anual 2027 (V6). Nenhuma data foi criada sem autorização da Presidência.
+        3º · <b>23 de outubro, sábado, às 19h</b> — 3º Culto de Casais (quarto sábado de outubro; confirmado pela Presidência em 15/12/2026).
       </div>
       <div class="note" style="margin-bottom:14px">
         <strong>Relatório da conferência (site × Agenda V6):</strong><br />
         <b>Duplicados:</b> nenhum evento duplicado. Santa Ceia com homenagem às mães (09/05) e aos pais (08/08) é um só culto; Cantata e Virada de dezembro de 2026 são distintas das de 2027; a entrega final de 21/01 é o Dia 21 da campanha, não um evento repetido.<br />
-        <b>Ausentes corrigidos no site:</b> título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); data oficial de fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); homenagens aos avós (25/07) e às crianças (17/10) no Culto da Família das 18h; “tema a definir” no Culto da Virada (31/12); início dos 21 Dias e integração de novos membros na Central de eventos. O terceiro Culto de Casais continua ausente porque não consta na Agenda V6.<br />
+        <b>Ausentes corrigidos no site:</b> título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); data oficial de fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); homenagens aos avós (25/07) e às crianças (17/10) no Culto da Família das 18h; “tema a definir” no Culto da Virada (31/12); início dos 21 Dias e integração de novos membros na Central de eventos. O 3º Culto de Casais, que não constava na Agenda V6, foi confirmado pela Presidência em 15/12/2026 para sábado, 23/10/2027, às 19h, e está cadastrado na agenda e na Central de eventos, com página compartilhável, inscrição e compartilhamento como os demais.<br />
         <b>Conflitantes:</b> nenhum conflito de data e horário entre eventos. Pontos para a Presidência confirmar: a Cantata (19/12), a gratidão (24/01) e a Páscoa (28/03) ocupam o horário do Culto da Família; as vigílias de sexta (18/06 e 10/12) antecedem Escola de Líderes e Santa Ceia; a Agenda V6 traz datas fixas mensais de Culto no Lar e o site trabalha só por solicitação em sábados livres; nos 21 Dias, a Agenda V6 indica entrega às 21h30 nas quartas e às 20h nos domingos, e o site indica entrega durante o culto presencial.<br />
         <b>Dia 01 dos 21 Dias corrigido:</b> o Dia 01 (1º de janeiro, sexta-feira) mostra “Um novo começo” (Isaías 43:18-19), consagração das 8h às 20h e live às 20h, com nota de abertura própria e endereço compartilhável do dia. A entrega final e a apresentação do Projeto de Vida ficam somente no Dia 21 (21 de janeiro).
       </div>
@@ -1782,6 +1814,52 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
     </section>
 
 
+    <section class="blk" id="servidor-presidencia">
+      <div class="sec-head"><h2>Servidor e painel da Presidência</h2><div class="rule"></div></div>
+      <p style="color:var(--ink-soft);line-height:1.65;margin:0 0 14px">Proposta para a próxima etapa — <b>nada foi contratado e nenhum custo foi gerado</b>. Hoje os cadastros já gravam na planilha interna da igreja e abrem no WhatsApp da Pastora Sheila. Login de membros, escalas centralizadas e painel da Presidência só entram com um servidor, após decisão e autorização da Presidência. Por isso <b>não há tela de login simulada</b> neste site.</p>
+      <div class="servidor-grid">
+        <article class="servidor-card">
+          <span class="tag">Atual · R$ 0</span>
+          <h3>Planilha + WhatsApp</h3>
+          <p>O que já funciona hoje, sem custo mensal.</p>
+          <ul>
+            <li>Cadastros e solicitações na planilha interna, de acesso restrito.</li>
+            <li>Aviso e conversa pelo WhatsApp da Pastora Sheila.</li>
+            <li>Limite: sem login de membros; escalas ficam no aparelho de quem monta e são compartilhadas no grupo.</li>
+          </ul>
+        </article>
+        <article class="servidor-card recomendado">
+          <span class="tag">Recomendado para começar · gratuito</span>
+          <h3>Firebase Spark</h3>
+          <p>Plano gratuito do Google para autenticação e banco de dados.</p>
+          <ul>
+            <li>Login com e-mail/senha ou Google, com perfis: Presidência, liderança e membro.</li>
+            <li>Banco para cadastros, inscrições em eventos, escalas centralizadas e painel da Presidência.</li>
+            <li>Regras de acesso por perfil: cada líder vê só o seu ministério.</li>
+            <li>Limite: cotas gratuitas mensais; se a igreja crescer além delas, avalia-se o plano pago — só com autorização.</li>
+          </ul>
+        </article>
+        <article class="servidor-card">
+          <span class="tag">Econômico / profissional · só se precisar</span>
+          <h3>Firebase Blaze ou Supabase</h3>
+          <p>Para quando o uso passar das cotas gratuitas.</p>
+          <ul>
+            <li>Blaze: paga conforme o uso, mantendo a mesma base do Spark.</li>
+            <li>Supabase: banco relacional com painel próprio; plano profissional tem custo mensal em dólar.</li>
+            <li>Valores e limites são conferidos na contratação — nenhuma assinatura é feita sem autorização da Presidência.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note" style="margin-top:14px"><strong>Como a equipe acompanha hoje:</strong>
+        <ul class="acomp-lista">
+          <li><b>Planilha interna da MRVCHURCH</b> (acesso restrito à Presidência e à equipe autorizada): cadastro de membro/visitante, primeira visita, integração, servir, batismo, Quarta dos Adoradores, solicitação de Culto no Lar (como <b>pendente</b>, para aprovar ou recusar), pedido de visita e <b>inscrição em evento</b> com nome e WhatsApp preenchidos.</li>
+          <li><b>WhatsApp da Pastora Sheila:</b> toda solicitação abre a conversa com a mensagem pronta para a pessoa enviar; o <b>conteúdo do pedido de oração</b> fica só nessa conversa — na planilha entra apenas o registro de contato, sem o conteúdo.</li>
+          <li><b>Candidatura à liderança:</b> formulário externo (Tally), avaliado pela Presidência.</li>
+          <li><b>Ainda sem acompanhamento central:</b> escalas (ficam no aparelho e no grupo do ministério) e confirmações de presença sem nome/WhatsApp. É isso que o servidor gratuito resolveria.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="blk" id="privacidade">
       <div class="sec-head"><h2>Privacidade e seus dados</h2><div class="rule"></div></div>
       <div class="note" style="line-height:1.7">
@@ -1848,13 +1926,23 @@ form.cad .aceite input{accent-color:var(--gold);width:26px;height:26px}
     <p id="evQuando" style="font-weight:800;color:var(--ink)"></p>
     <p id="evDesc"></p>
     <p id="evContagem" aria-live="polite" style="font-weight:800"></p>
+    <div class="ev-inscricao" id="evInscricaoBox">
+      <h3>Inscrição neste evento</h3>
+      <p>Preencha nome e WhatsApp para a equipe acompanhar sua inscrição no registro interno da igreja. Sem preencher, a confirmação vai só pelo WhatsApp.</p>
+      <div class="reg-fields">
+        <div class="rf"><label for="evNome">Seu nome (opcional)</label><input id="evNome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" /></div>
+        <div class="rf"><label for="evTel">Seu WhatsApp com DDD (opcional)</label><input id="evTel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 90000-0000" /></div>
+      </div>
+      <p style="margin:10px 0 0">Ao tocar em <b>Confirmar presença</b> com os campos preenchidos, você autoriza a MRVCHURCH a guardar esses dados para acompanhar esta inscrição — e o WhatsApp abre em seguida, com a mensagem pronta.</p>
+    </div>
     <div class="ev-acoes">
       <a class="btn btn-gold" id="evConfirmar" href="#" target="_blank" rel="noopener">Confirmar presença</a>
       <a class="btn btn-navy" id="evCompartilhar" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+      <button type="button" class="btn btn-outline" id="evCriativo">Compartilhar criativo do evento</button>
       <button type="button" class="btn btn-outline" id="evCalendario">Adicionar ao meu calendário</button>
       <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Clim%C3%A9rio%20R%C3%AAgo%2C%20140%20-%20Vila%20Lav%C3%ADnia%2C%20Mogi%20das%20Cruzes%20-%20SP" target="_blank" rel="noopener">Como chegar</a>
     </div>
-    <p style="font-size:.88rem;margin-top:14px">Confirmar presença abre o WhatsApp da igreja com a mensagem pronta — é só conferir e enviar. Nada é enviado sem você apertar enviar lá.</p>
+    <p style="font-size:.88rem;margin-top:14px">Confirmar presença abre o WhatsApp da igreja com a mensagem pronta — é só conferir e enviar. Nada é enviado sem você apertar enviar lá. O criativo é gerado na hora, com a foto real e os dados oficiais deste evento, para compartilhar ou baixar.</p>
   </div>
 </dialog>
 </main>
@@ -2135,7 +2223,7 @@ function proximoCulto(){
     var c = lista[i];
     var fim = c.data.getTime() + c.duracaoMin*60000;
     if(now.getTime() < fim) return {data:c.data, nome:c.nome, horaTxt:c.horaTxt,
-      acontecendo: now >= c.data, transmissao:c.transmissao};
+      acontecendo: now >= c.data, transmissao:c.transmissao, especial:!!c.especial};
   }
   return null;
 }
@@ -2147,11 +2235,11 @@ function transmissaoAgora(now){
   var dia = now.getDay(), mins = now.getHours()*60 + now.getMinutes();
   var campanha = now >= new Date(2027,0,1) && now < new Date(2027,0,22);
   if(campanha){
-    if(dia===3) return mins>=1200 && mins<1290;        /* qua: culto presencial 20h, entrega durante a programação */
-    if(dia===0) return mins>=1080 && mins<1200;        /* dom: Culto da Família 18h, entrega durante a programação */
-    return mins>=1200 && mins<1260;                    /* demais dias: live de oração e palavra às 20h */
+    if(dia===3) return mins>=1170 && mins<1320;        /* qua: culto presencial 20h, entrega durante a programação */
+    if(dia===0) return mins>=1050 && mins<1230;        /* dom: Culto da Família 18h, entrega durante a programação */
+    return mins>=1170 && mins<1290;                    /* demais dias: live de oração e palavra às 20h */
   }
-  return (dia===3 && mins>=1200 && mins<1320) || (dia===0 && mins>=1080 && mins<1230);
+  return (dia===3 && mins>=1170 && mins<1350) || (dia===0 && mins>=1050 && mins<1260);
 }
 /* AO VIVO somente com transmissão real: a página pergunta ao próprio
    YouTube (oEmbed do endereço /live do canal). Se não há transmissão
@@ -2166,10 +2254,16 @@ function verificarLive(){
         return r.json();
       })
       .then(function(j){
-        if(j && j.title) LIVE_CONFIRMADA = {ativo:true, titulo:j.title};
+        /* Selo somente com transmissão real confirmada pelo YouTube E
+           dentro da janela programada de culto/campanha: uma live apenas
+           agendada no canal não vira "AO VIVO" antes da hora. */
+        if(j && j.title && transmissaoAgora(agoraSP()))
+          LIVE_CONFIRMADA = {ativo:true, titulo:j.title};
+        else if(!j || !j.title || !transmissaoAgora(agoraSP()))
+          LIVE_CONFIRMADA = {ativo:false, titulo:''};
         tick();
       })
-      .catch(function(){ /* sem rede: nenhum selo é exibido */ });
+      .catch(function(){ LIVE_CONFIRMADA = {ativo:false, titulo:''}; tick(); });
   }catch(e){}
 }
 var ultimoDiaRenderizado = '';
@@ -2190,7 +2284,7 @@ function tick(){
   var hh = Math.floor(diff%86400000/3600000);
   var mm = Math.floor(diff%3600000/60000);
   var ss = Math.floor(diff%60000/1000);
-  document.getElementById('nextK').textContent = p.acontecendo ? 'Acontecendo agora' : 'Próximo culto';
+  document.getElementById('nextK').textContent = p.acontecendo ? 'Acontecendo agora' : (p.especial ? 'Próximo encontro' : 'Próximo culto');
   document.getElementById('nextName').textContent = p.nome;
   var dataFmt = p.data.toLocaleDateString('pt-BR',{weekday:'long', day:'numeric', month:'long'});
   var quandoFmt = dataFmt.charAt(0).toUpperCase()+dataFmt.slice(1) + ' · ' + p.horaTxt;
@@ -2281,7 +2375,8 @@ var MESES = [
    ['10/10','Santa Ceia · Culto da Família, 18h'],
    ['Mês','Batismo · data a confirmar, com cadastro prévio e Escola de Discípulos'],
    ['12/10','Dia das Crianças'],
-   ['17/10','Homenagem às crianças no Culto da Família · 18h']]},
+   ['17/10','Homenagem às crianças no Culto da Família · 18h'],
+   ['23/10','3º Culto de Casais · 19h']]},
  {n:'11', nome:'Novembro', tema:'Chamados para multiplicar', vers:'2 Timóteo 2:2', min:'Liderança e Mídia', comp:'Multiplicar', ev:[
    ['14/11','Santa Ceia · Culto da Família, 18h'],
    ['27/11','Conferência de Líderes · 19h, com capacitação de mídia'],
@@ -2341,11 +2436,11 @@ function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'
     linhas.push('CASAIS EM 2027');
     linhas.push('  27/02, 19h — Culto de Casais, “Rompendo Ciclos no Casamento”');
     linhas.push('  12/06, 19h — Jantar de Casais');
-    linhas.push('  Terceiro Culto de Casais: não consta na Agenda Ministerial Anual 2027 (V6).');
+    linhas.push('  23/10, 19h — 3º Culto de Casais (quarto sábado de outubro; confirmado pela Presidência em 15/12/2026)');
     linhas.push('');
     linhas.push('RELATÓRIO DA CONFERÊNCIA (site x Agenda V6)');
     linhas.push('Duplicados: nenhum evento duplicado. Santa Ceia com homenagem às mães (09/05) e aos pais (08/08) é um só culto; Cantata e Virada de 2026 são distintas das de 2027; a entrega final de 21/01 é o Dia 21 da campanha.');
-    linhas.push('Ausentes corrigidos: título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); avós (25/07) e crianças (17/10) às 18h; tema a definir na Virada (31/12); início dos 21 Dias e integração na Central de eventos. Terceiro Culto de Casais: não consta na Agenda V6.');
+    linhas.push('Ausentes corrigidos: título “Rompendo Ciclos no Casamento” (27/02); Dia Internacional da Mulher (08/03); fundação (10/05); Dia do Homem (15/07); Dia das Crianças (12/10); avós (25/07) e crianças (17/10) às 18h; tema a definir na Virada (31/12); início dos 21 Dias e integração na Central de eventos. 3º Culto de Casais confirmado pela Presidência em 15/12/2026: sábado, 23/10/2027, às 19h (não constava na Agenda V6).');
     linhas.push('Conflitantes: nenhum conflito de data/horário. Confirmar: Cantata (19/12), gratidão (24/01) e Páscoa (28/03) no horário do Culto da Família; vigílias de sexta (18/06 e 10/12); Culto no Lar com datas fixas na Agenda V6 x solicitação no site; entrega dos 21 Dias às 21h30 (quartas) e 20h (domingos) na Agenda V6 x durante o culto no site.');
     linhas.push('Dia 01 corrigido: 1º de janeiro, “Um novo começo” (Isaías 43:18-19), consagração 8h–20h e live às 20h; entrega final e Projeto de Vida somente no Dia 21 (21/01).');
     var blob = new Blob([linhas.join('\n')], {type:'text/plain;charset=utf-8'});
@@ -2514,12 +2609,16 @@ function evQuando(e){
   return DIAS_NOME_EV[e.data.getDay()] + ', ' + e.data.getDate() + ' de ' + MESES_NOME_EV[e.data.getMonth()] + ' de ' + e.data.getFullYear() + (e.semHora ? '' : ' · ' + e.horaTxt);
 }
 function evPassou(e, agora){ return e.data && (e.data.getTime() + 3*3600000 <= agora.getTime()); }
-function evCardCarrossel(e){
-  return '<button type="button" class="card ev-card" data-evento="'+e.slug+'">'
+function evCardCarrossel(e, idx){
+  var destaque = idx === 0;
+  return '<button type="button" class="card ev-card'+(destaque?' ev-destaque':'')+'" data-evento="'+e.slug+'">'
     + '<img src="'+e.img+'" alt="'+esc(e.alt)+'" loading="lazy" />'
-    + '<span class="body"><span class="tag">'+esc(e.categoria)+'</span><h3>'+esc(e.titulo)+'</h3>'
+    + '<span class="body">'
+    + (destaque ? '<span class="ev-badge">Destaque · próximo evento</span>' : '')
+    + '<span class="tag">'+esc(e.categoria)+'</span><h3>'+esc(e.titulo)+'</h3>'
     + '<span class="when">'+esc(evQuando(e))+'</span>'
-    + '<span class="ver">Ver detalhes e confirmar presença →</span></span></button>';
+    + '<span class="ev-conta">'+esc(evContagemTexto(e))+'</span>'
+    + '<span class="ver">Ver detalhes, inscrever-se e compartilhar →</span></span></button>';
 }
 function evItemLista(e){
   var d = e.data;
@@ -2587,7 +2686,7 @@ function evContagemTexto(e){
   if(e.comemorativo) return 'Data comemorativa da agenda oficial, sem culto ou horário indicados para este dia.';
   if(!e.data) return 'Data a confirmar pela Presidência — confirme seu interesse e avisamos você.';
   var diff = e.data - agoraSP();
-  if(diff <= 0) return 'Acontecendo agora ou já realizado.';
+  if(diff <= 0) return evPassou(e, agoraSP()) ? 'Evento já realizado.' : 'Acontecendo agora.';
   var d = Math.floor(diff/86400000), h = Math.floor(diff%86400000/3600000), m = Math.floor(diff%3600000/60000);
   if(d > 0) return 'Faltam ' + d + (d===1?' dia':' dias') + ' e ' + h + (h===1?' hora':' horas') + '.';
   if(h > 0) return 'Faltam ' + h + (h===1?' hora':' horas') + ' e ' + m + ' minutos.';
@@ -2614,6 +2713,8 @@ function abrirEvento(slug, semHistorico){
       : e.titulo + ' — ' + evQuando(e) + ', na MRVCHURCH (' + IGREJA.endereco + '). Veja os detalhes e confirme presença: https://mrvchurch.com.br/#evento/' + e.slug);
   document.getElementById('evCalendario').hidden = !e.data || !!e.comemorativo;
   document.getElementById('evConfirmar').hidden = !!e.comemorativo;
+  var inscBox = document.getElementById('evInscricaoBox'); if(inscBox) inscBox.hidden = !!e.comemorativo;
+  var criBtn = document.getElementById('evCriativo'); if(criBtn) criBtn.hidden = !!e.comemorativo;
   if(!dlg.open) dlg.showModal();
   document.getElementById('evDialogTitulo').focus({preventScroll:true});
   if(!semHistorico){ try{ history.pushState(null,'','#evento/'+e.slug); }catch(err){} }
@@ -3963,11 +4064,16 @@ function proximaEntrega(){
   var inicio = new Date(2027,0,1,20,0,0), fim = new Date(2027,0,21,20,0,0);
   if(now < new Date(2027,0,1,8,0,0)) return {alvo:new Date(2027,0,1,8,0,0), rotulo:'A campanha começa em 1º de janeiro, às 8h. Faltam:'};
   if(now > fim) return null;
-  var alvo = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20,0,0);
-  if(now >= alvo) alvo = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 20,0,0);
+  function horaEntrega(data){ return data.getDay()===0 ? 18 : 20; } /* domingo: entrega no Culto da Família, 18h */
+  var alvo = new Date(now.getFullYear(), now.getMonth(), now.getDate(), horaEntrega(now),0,0);
+  if(now >= alvo){
+    var amanha = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1);
+    alvo = new Date(amanha.getFullYear(), amanha.getMonth(), amanha.getDate(), horaEntrega(amanha),0,0);
+  }
+  if(alvo > fim) return null;
   var diaAlvo = diffDias(new Date(alvo.getFullYear(),alvo.getMonth(),alvo.getDate()), new Date(2027,0,1)) + 1;
   var ehHoje = alvo.getDate()===now.getDate() && alvo.getMonth()===now.getMonth();
-  return {alvo:alvo, rotulo:'Entrega do Dia ' + diaAlvo + (ehHoje?' hoje':' amanhã') + ' às 20h (Brasília). Faltam:'};
+  return {alvo:alvo, rotulo:'Entrega do Dia ' + diaAlvo + (ehHoje?' hoje':' amanhã') + ' às ' + horaEntrega(alvo) + 'h (Brasília). Faltam:'};
 }
 function tickCampanha(){
   var box = document.getElementById('c21Countdown');
@@ -4303,6 +4409,203 @@ var MENSAGENS = [
   }
   input.addEventListener('input', buscar);
   buscar();
+})();
+</script>
+
+<script>
+/* ============ Hoje na MRVCHURCH (acesso diário) ============
+   Só conteúdo aprovado já existente: temas/bases dos 21 Dias, tema e
+   versículo do mês da Agenda 2027 e mensagens reais do canal.
+   Nenhum devocional novo é inventado. Data e hora de Brasília. */
+(function(){
+  var box = document.getElementById('hojeBox');
+  if(!box) return;
+  var MESES_N = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var DIAS_N = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  function palavraDoDia(now){
+    var hoje = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var inicio = new Date(2027,0,1), fim = new Date(2027,0,21);
+    if(hoje >= inicio && hoje <= fim){
+      var dia = Math.round((hoje - inicio)/86400000) + 1;
+      var t = temas[dia];
+      return {k:'Palavra do dia · Dia ' + dia + ' dos 21 Dias de Rompimento',
+        titulo:t.tema, ref:t.referencia,
+        texto:t.proposito + ' ' + t.reflexao,
+        botoes:'<button class="btn btn-gold" type="button" data-hoje-goto="21dias">Abrir o dia de hoje</button>'};
+    }
+    if(now.getFullYear() === 2027){
+      var m = MESES[now.getMonth()];
+      return {k:'Palavra do dia · tema de ' + MESES_N[now.getMonth()] + ' de 2027',
+        titulo:m.tema, ref:m.vers + ' · Isaías 54:2',
+        texto:'Ministério do mês: ' + m.min + ' · Compromisso do mês: ' + m.comp + '. No Ano do Rompimento, alargamos as tendas sem perder o cuidado com as pessoas.',
+        botoes:'<button class="btn btn-gold" type="button" data-hoje-goto="palavra">Ouvir uma mensagem</button>'
+          + '<button class="btn btn-ghost" type="button" data-hoje-goto="agenda">Ver a agenda do mês</button>'};
+    }
+    if(hoje < inicio){
+      var t1 = temas[1];
+      return {k:'Preparando 2027 · 21 Dias de Rompimento',
+        titulo:'Dia 01 — ' + t1.tema, ref:t1.referencia,
+        texto:'A campanha começa em 1º de janeiro de 2027, com consagração das 8h às 20h e live de oração e palavra às 20h. ' + t1.proposito,
+        botoes:'<button class="btn btn-gold" type="button" data-hoje-goto="21dias">Conhecer os 21 Dias</button>'
+          + '<button class="btn btn-ghost" type="button" data-hoje-goto="palavra">Ouvir uma mensagem</button>'};
+    }
+    var m12 = MESES[11];
+    return {k:'Palavra do dia · tema de dezembro da Agenda 2027',
+      titulo:m12.tema, ref:m12.vers + ' · Isaías 54:2',
+      texto:'Ministério do mês: ' + m12.min + ' · Compromisso do mês: ' + m12.comp + '.',
+      botoes:'<button class="btn btn-gold" type="button" data-hoje-goto="palavra">Ouvir uma mensagem</button>'};
+  }
+  function renderHoje(){
+    var now = agoraSP();
+    var hora = now.getHours();
+    var saudacao = hora < 12 ? 'Bom dia' : (hora < 18 ? 'Boa tarde' : 'Boa noite');
+    var dataTxt = DIAS_N[now.getDay()] + ', ' + now.getDate() + ' de ' + MESES_N[now.getMonth()] + ' de ' + now.getFullYear();
+    var pd = palavraDoDia(now);
+    var msg = (typeof MENSAGENS !== 'undefined' && MENSAGENS[0]) ? MENSAGENS[0] : null;
+    var proximos = EV_TODOS.filter(function(e){ return e.data && !evPassou(e, now) && !e.comemorativo; })
+      .sort(function(a,b){ return a.data - b.data; }).slice(0,3);
+    var avisos = proximos.map(function(e){
+      return '<button type="button" class="ev-item" data-evento="' + e.slug + '">'
+        + '<img class="ev-thumb" src="' + e.img + '" alt="" loading="lazy" />'
+        + '<span><h3>' + esc(e.titulo) + '</h3><p>' + esc(evQuando(e)) + '<br />' + esc(evContagemTexto(e)) + '</p></span>'
+        + '<span class="go" aria-hidden="true">→</span></button>';
+    }).join('');
+    box.innerHTML =
+      '<p style="color:var(--ink-soft);line-height:1.6;margin:0 0 14px"><b style="color:var(--ink)">' + saudacao + '!</b> '
+      + esc(dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1)) + ' (horário de Brasília). Sua palavra, seus avisos e os próximos passos de hoje, em um lugar só.</p>'
+      + '<div class="hoje-grid">'
+      + '<article class="hoje-palavra"><span class="k">' + esc(pd.k) + '</span>'
+      + '<h3>' + esc(pd.titulo) + '</h3><p>' + esc(pd.texto) + '</p>'
+      + '<p class="ref">' + esc(pd.ref) + '</p>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">' + pd.botoes + '</div>'
+      + (msg ? '<p style="margin:16px 0 0;font-size:.92rem">Mensagem mais recente do canal: <b style="color:var(--ink)">' + esc(msg.titulo) + '</b> (' + esc(msg.data) + '). '
+        + '<a href="https://www.youtube.com/watch?v=' + msg.id + '" target="_blank" rel="noopener" style="color:var(--gold-bright);font-weight:800">Assistir</a></p>' : '')
+      + '</article>'
+      + '<div class="hoje-lista"><h3 class="serif" style="margin:0;font-size:1.25rem">Avisos e próximos eventos</h3>'
+      + (avisos || '<div class="note">Veja a <b>Agenda</b> completa, mês a mês.</div>')
+      + '<button type="button" class="list-link" data-hoje-oracao style="width:100%;font:inherit;text-align:left;cursor:pointer;color:var(--ink);margin-bottom:0">'
+      + '<div><b>Precisa de oração hoje?</b><span>Conte seu pedido — a equipe de intercessão ora por você</span></div><span class="go">Pedir oração →</span></button>'
+      + '</div></div>';
+    box.querySelectorAll('[data-hoje-goto]').forEach(function(b){
+      b.addEventListener('click', function(){ goTo(b.getAttribute('data-hoje-goto')); });
+    });
+    var oracao = box.querySelector('[data-hoje-oracao]');
+    if(oracao) oracao.addEventListener('click', function(){
+      goTo('minha-igreja', {semFoco:true}); irParaSecao('pedir-oracao');
+    });
+  }
+  renderHoje();
+  var chave = '';
+  setInterval(function(){
+    var n = agoraSP();
+    var k = n.getFullYear() + '-' + n.getMonth() + '-' + n.getDate();
+    if(chave && chave !== k) renderHoje();
+    chave = k;
+  }, 60000);
+})();
+
+/* ============ Inscrição em evento: registro + WhatsApp ============
+   Com nome e WhatsApp preenchidos, a inscrição entra no registro
+   interno da igreja (planilha restrita) antes de abrir o WhatsApp,
+   como os demais cadastros. Sem preencher, nada é guardado. */
+(function(){
+  var btn = document.getElementById('evConfirmar');
+  if(!btn) return;
+  btn.addEventListener('click', function(ev){
+    if(ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if(!evAberto) return;
+    var nome = valorCampo('evNome');
+    var tel = digitosWhats(valorCampo('evTel'));
+    if(!nome || !(tel.length === 10 || tel.length === 11)) return; /* link abre normalmente */
+    ev.preventDefault();
+    var url = 'https://wa.me/' + IGREJA.whatsapp + '?text=' + encodeURIComponent(
+      'Olá! Confirmo minha presença no evento "' + evAberto.titulo + '" (' + evQuando(evAberto) + ') na MRVCHURCH. Meu nome é: ' + nome);
+    abrirWhatsAposRegistro(
+      {tipo:'Inscrição em evento', nome:nome, whatsapp:tel, aceite:true, nascimento:'',
+       detalhes:'Evento: ' + evAberto.titulo + ' · ' + evQuando(evAberto) + ' · ' + evAberto.categoria},
+      url);
+  });
+})();
+
+/* ============ Criativo oficial do evento (gerado na hora) ============
+   Foto real da casa + título, data e endereço oficiais da agenda.
+   Compartilha pelo aparelho ou baixa a imagem — nada é inventado. */
+(function(){
+  var btn = document.getElementById('evCriativo');
+  if(!btn) return;
+  function quebrar(ctx, texto, max){
+    var palavras = String(texto).split(' '), linhas = [], linha = '';
+    palavras.forEach(function(w){
+      var teste = linha ? linha + ' ' + w : w;
+      if(ctx.measureText(teste).width > max && linha){ linhas.push(linha); linha = w; }
+      else linha = teste;
+    });
+    if(linha) linhas.push(linha);
+    return linhas;
+  }
+  btn.addEventListener('click', function(){
+    if(!evAberto) return;
+    var e = evAberto, rotulo = btn.textContent;
+    btn.textContent = 'Gerando criativo…';
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var W = 1080, H = 1350;
+        var canvas = document.createElement('canvas');
+        canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#081f36'; ctx.fillRect(0,0,W,H);
+        var fotoH = 720, escala = Math.max(W/img.width, fotoH/img.height);
+        var dw = img.width*escala, dh = img.height*escala;
+        ctx.drawImage(img, (W-dw)/2, (fotoH-dh)/2, dw, dh);
+        var grad = ctx.createLinearGradient(0, fotoH-260, 0, fotoH+80);
+        grad.addColorStop(0, 'rgba(8,31,54,0)'); grad.addColorStop(1, '#081f36');
+        ctx.fillStyle = grad; ctx.fillRect(0, fotoH-260, W, 340);
+        ctx.strokeStyle = '#c9a13b'; ctx.lineWidth = 6; ctx.strokeRect(28,28,W-56,H-56);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e8c766';
+        ctx.font = '800 40px Manrope, sans-serif';
+        ctx.fillText('M R V C H U R C H', W/2, fotoH+70);
+        ctx.font = '700 30px Manrope, sans-serif';
+        ctx.fillStyle = '#cdbf9c';
+        ctx.fillText(e.categoria.toUpperCase() + ' · RECONSTRUINDO VIDAS', W/2, fotoH+118);
+        ctx.fillStyle = '#f5efdb';
+        ctx.font = '800 64px Georgia, serif';
+        var linhas = quebrar(ctx, e.titulo, W-170).slice(0,3);
+        linhas.forEach(function(l, i){ ctx.fillText(l, W/2, fotoH+205+i*76); });
+        var y = fotoH+205+linhas.length*76+26;
+        ctx.fillStyle = '#e8c766';
+        ctx.font = '800 42px Manrope, sans-serif';
+        quebrar(ctx, evQuando(e), W-170).forEach(function(l){ ctx.fillText(l, W/2, y); y += 54; });
+        ctx.fillStyle = '#c7d2e0';
+        ctx.font = '600 34px Manrope, sans-serif';
+        quebrar(ctx, IGREJA.endereco, W-190).forEach(function(l){ ctx.fillText(l, W/2, y+8); y += 46; });
+        ctx.fillStyle = '#e8c766';
+        ctx.font = '800 36px Manrope, sans-serif';
+        ctx.fillText('mrvchurch.com.br', W/2, H-72);
+        canvas.toBlob(function(blob){
+          btn.textContent = rotulo;
+          if(!blob) return;
+          var arquivo = new File([blob], e.slug + '.png', {type:'image/png'});
+          if(navigator.canShare && navigator.canShare({files:[arquivo]})){
+            navigator.share({files:[arquivo], title:e.titulo,
+              text:e.titulo + ' — ' + evQuando(e) + ', na MRVCHURCH. https://mrvchurch.com.br/#evento/' + e.slug})
+              .catch(function(){});
+          } else {
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = e.slug + '.png';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+            btn.textContent = 'Criativo baixado ✓';
+            setTimeout(function(){ btn.textContent = rotulo; }, 3500);
+          }
+        }, 'image/png');
+      }catch(err){ btn.textContent = rotulo; }
+    };
+    img.onerror = function(){ btn.textContent = rotulo; };
+    img.src = e.img;
+  });
 })();
 </script>
 </body>
