@@ -1042,6 +1042,14 @@ body.cadastro-unico-preenchido [data-identidade-secundaria]{display:none!importa
 
     <section class="blk" id="esta-semana">
       <div class="sec-head"><h2>Esta semana na MRVCHURCH</h2><div class="rule"></div></div>
+      <div class="note" id="avisoSemanaExato" style="margin:0 0 14px">
+        <strong>Hoje, 23/12 — culto normal às 20h</strong><br />
+        <strong>Sábado, 26/12 — não haverá consagração</strong><br />
+        <strong>Domingo, 27/12 — culto normal às 18h</strong><br />
+        <strong>Quarta, 30/12 — não haverá culto</strong><br />
+        <strong>Quinta, 31/12 — Culto da Virada e entrega do Projeto 2027 às 22h</strong><br />
+        A consagração de sábado volta a partir de 09/01/2027.
+      </div>
       <div class="week-list" id="weekList" aria-live="polite"></div>
       <p style="color:var(--ink-soft);font-size:.9rem;line-height:1.6;margin:12px 0 0">Próximos cultos e eventos confirmados dos próximos 7 dias, pela data de Brasília. Na agenda completa, o que ainda não tem data fechada aparece como <b>“A confirmar”</b>.</p>
       <div style="margin-top:12px"><button class="btn btn-outline" type="button" data-goto="agenda">Ver agenda completa</button></div>
@@ -2406,7 +2414,8 @@ function candidatosCulto(){
     for(var i=0;i<CULTOS.length;i++){
       var c = CULTOS[i];
       var d = new Date(now.getFullYear(), now.getMonth(), now.getDate()+add, c.hora, c.min, 0);
-      if(d.getDay()===c.dia) lista.push({data:d, nome:c.nome, horaTxt:c.hora+'h',
+      var _excecao = (d.getFullYear()===2026 && d.getMonth()===11 && (d.getDate()===26 || d.getDate()===30)) || (d.getFullYear()===2027 && d.getMonth()===0 && d.getDate()===2 && c.dia===6);
+      if(d.getDay()===c.dia && !_excecao) lista.push({data:d, nome:c.nome, horaTxt:c.hora+'h',
         duracaoMin:(c.dia===6?120:150), transmissao:!!c.aoVivo});
     }
   }
@@ -2665,6 +2674,16 @@ function renderSemana(){
   var mesesNome = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
   var agora = agoraSP();
   var hoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  if(hoje>=new Date(2026,11,23) && hoje<=new Date(2026,11,31)){
+    var boxExato = document.getElementById('weekList');
+    if(boxExato) boxExato.innerHTML = ''
+      + '<div class="week-item"><div class="week-date"><b>23</b><span>qua</span></div><div><h3>Hoje, 23/12 — culto normal às 20h</h3></div></div>'
+      + '<div class="week-item"><div class="week-date"><b>26</b><span>sáb</span></div><div><h3>Sábado, 26/12 — não haverá consagração</h3><p>A consagração de sábado volta a partir de 09/01/2027.</p></div></div>'
+      + '<div class="week-item"><div class="week-date"><b>27</b><span>dom</span></div><div><h3>Domingo, 27/12 — culto normal às 18h</h3></div></div>'
+      + '<div class="week-item"><div class="week-date"><b>30</b><span>qua</span></div><div><h3>Quarta, 30/12 — não haverá culto</h3></div></div>'
+      + '<div class="week-item"><div class="week-date"><b>31</b><span>qui</span></div><div><h3>Quinta, 31/12 — Culto da Virada e entrega do Projeto 2027 às 22h</h3></div></div>';
+    return;
+  }
   var fim = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()+6);
   var itens = [];
   function add(data, minutos, horaTxt, titulo, detalhe, prioridade){
@@ -2702,8 +2721,8 @@ function renderSemana(){
       var ult = prog.itens[prog.itens.length-1];
       var tituloCamp = '21 Dias · Dia ' + n + ' — ' + (prog.final ? 'Live e entrega final'
         : prog.presencial ? (dow===3 ? 'Culto e entrega' : 'Culto da Família e entrega')
-        : dow===6 ? 'Consagração e live' : 'Live de oração e palavra');
-      add(d, parseInt(ult.hora,10)*60, (dow===6 && !prog.final) ? '9h e 20h' : ult.hora,
+        : (dow===6 && n!==2) ? 'Consagração e live' : 'Live de oração e palavra');
+      add(d, parseInt(ult.hora,10)*60, (dow===6 && n!==2 && !prog.final) ? '9h e 20h' : ult.hora,
         tituloCamp,
         'Consagração das 8h às 20h; ' + prog.itens.slice(1).map(function(it){ return it.titulo + ' às ' + it.hora + ' — ' + it.detalhe; }).join(' '));
     } else {
@@ -3947,6 +3966,11 @@ function programacaoDia(dia){
     entrega:'durante o Culto da Família das 18h', live:false, presencial:true,
     itens:[inicio,
       {hora:'18h', titulo:'Culto da Família', detalhe:'Na MRVCHURCH, com a entrega do propósito durante a programação. Sem live adicional da campanha.'}
+    ]};
+  if(dia.dow===6 && dia.n===2) return {
+    entrega:'20h, na live de oração e palavra', live:true, presencial:false,
+    itens:[inicio,
+      {hora:'20h', titulo:'Live de oração e palavra', detalhe:'Transmissão no YouTube, com a entrega do propósito. Neste sábado não haverá consagração presencial; ela volta a partir de 09/01/2027.'}
     ]};
   if(dia.dow===6) return {
     entrega:'20h, na live de oração e palavra', live:true, presencial:false,
